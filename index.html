@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berpikir Komputasional Kelas 9 - SMPS Nurul Fitri</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Nunito & Fredoka untuk tampilan ramah anak & mudah dibaca -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        holo: {
+                            light: '#e0f7fa',
+                            cyan: '#00e5ff',
+                            blue: '#0284c7',
+                            deep: '#0c4a6e',
+                            glow: '#38bdf8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pengaturan dasar font besar ramah siswa SMP */
+        body {
+            font-size: 17px;
+            line-height: 1.65;
+            overflow-x: hidden;
+            transition: background 1.2s ease, color 0.5s ease;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Tema Langit Dinamis (Pagi, Senja, Malam) */
+        body.sky-morning {
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #ecfdf5 100%);
+            color: #0f172a;
+        }
+        body.sky-sunset {
+            background: linear-gradient(180deg, #311042 0%, #9d174d 35%, #f97316 75%, #fde68a 100%);
+            color: #0f172a;
+        }
+        body.sky-night {
+            background: linear-gradient(180deg, #020617 0%, #0c1938 50%, #06283d 100%);
+            color: #f8fafc;
+        }
+
+        /* Efek Kaca Biru Hologram (Holographic Glassmorphism) */
+        .holo-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(56, 189, 248, 0.55);
+            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.2), 0 0 15px rgba(0, 229, 255, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        body.sky-night .holo-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 2px solid rgba(56, 189, 248, 0.65);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.22);
+            color: #f1f5f9;
+        }
+        .holo-card:hover {
+            box-shadow: 0 14px 32px -5px rgba(2, 132, 199, 0.32), 0 0 22px rgba(0, 229, 255, 0.4);
+        }
+
+        /* Animasi Langit & Alam */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-10px) translateX(12px); }
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes firefly {
+            0% { transform: translate(0, 0); opacity: 0.2; }
+            50% { transform: translate(25px, -20px); opacity: 1; }
+            100% { transform: translate(-15px, -35px); opacity: 0.1; }
+        }
+        .cloud-anim { animation: floatSlow 9s ease-in-out infinite; }
+        .star-anim { animation: twinkle 3s ease-in-out infinite; }
+        .firefly-anim { animation: firefly 6s ease-in-out infinite alternate; }
+
+        /* Navigasi Tab Aktif */
+        .nav-btn.active {
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
+            color: #ffffff;
+            border-color: #bae6fd;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Drag and Drop Styling */
+        .drag-item {
+            cursor: grab;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+        .drag-item:active {
+            cursor: grabbing;
+            transform: scale(0.97);
+        }
+        .drag-item.selected-touch {
+            ring: 4px;
+            outline: 4px solid #f59e0b;
+            transform: scale(1.03);
+        }
+        .drop-zone {
+            min-height: 170px;
+            transition: all 0.25s ease;
+        }
+        .drop-zone.drag-over {
+            background-color: rgba(56, 189, 248, 0.25);
+            border-color: #0284c7;
+            transform: scale(1.02);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #e0f2fe; }
+        ::-webkit-scrollbar-thumb { background: #0284c7; border-radius: 9999px; }
+
+        /* Print Styles untuk Rekap Sertifikat */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-area, #certificate-area * { visibility: visible; }
+            #certificate-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body class="sky-morning min-h-screen flex flex-col relative selection:bg-cyan-300 selection:text-sky-950">
+
+    <!-- =====================================================================
+         DEKORASI LATAR BELAKANG ALAM & LANGIT DINAMIS (PAGI / SENJA / MALAM)
+    ====================================================================== -->
+    <div id="sky-canvas" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Matahari / Bulan SVG -->
+        <div id="celestial-body" class="absolute top-6 right-8 md:right-16 transition-all duration-1000">
+            <!-- Diisi dinamis oleh JS -->
+        </div>
+
+        <!-- Awan Kartun Ramah Anak (Tampil saat Pagi & Senja) -->
+        <div id="sky-clouds" class="transition-opacity duration-1000">
+            <svg class="cloud-anim absolute top-14 left-6 w-36 opacity-80" viewBox="0 0 200 100" fill="white">
+                <path d="M45,80 L155,80 C175,80 185,65 185,50 C185,35 170,25 155,28 C148,12 130,5 112,12 C98,2 75,5 65,22 C45,20 30,35 30,52 C30,68 35,80 45,80 Z"/>
+            </svg>
+            <svg class="cloud-anim absolute top-28 right-1/4 w-44 opacity-70" style="animation-delay: 2.5s;" viewBox="0 0 200 100" fill="white">
+                <path d="M45,80 L155,80 C175,80 185,65 185,50 C185,35 170,25 155,28 C148,12 130,5 112,12 C98,2 75,5 65,22 C45,20 30,35 30,52 C30,68 35,80 45,80 Z"/>
+            </svg>
+        </div>
+
+        <!-- Bintang & Kunang-kunang (Tampil saat Malam) -->
+        <div id="sky-stars" class="opacity-0 transition-opacity duration-1000"></div>
+
+        <!-- Siluet Perbukitan & Pepohonan Alam di Bagian Bawah -->
+        <svg class="absolute bottom-0 left-0 w-full h-32 md:h-44 opacity-35" preserveAspectRatio="none" viewBox="0 0 1440 200">
+            <path fill="#0284c7" d="M0,120 C240,180 480,60 720,110 C960,160 1200,70 1440,120 L1440,200 L0,200 Z"></path>
+            <path fill="#0d9488" d="M0,150 C320,100 640,190 960,140 C1180,105 1320,155 1440,140 L1440,200 L0,200 Z"></path>
+        </svg>
+    </div>
+
+    <!-- =====================================================================
+         MODAL NOTIFIKASI RAMAH ANAK (PENGGANTI ALERT)
+    ====================================================================== -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 border-4 border-cyan-400 shadow-2xl text-center transform transition-all">
+            <div id="modal-icon" class="w-16 h-16 mx-auto mb-4 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-3xl">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-bold text-sky-900 dark:text-white mb-2">Informasi</h3>
+            <p id="modal-message" class="text-slate-600 dark:text-slate-300 text-lg mb-6">Pesan informasi di sini.</p>
+            <button onclick="closeModal()" class="w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 text-white font-bold text-lg shadow-lg transition">
+                Siap, Mengerti! <i class="fa-solid fa-thumbs-up ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         HEADER & PANEL KONTROL SUASANA LANGIT
+    ====================================================================== -->
+    <header class="relative z-20 pt-4 pb-2 px-4 max-w-7xl mx-auto w-full">
+        <div class="holo-card rounded-3xl p-4 md:px-6 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <!-- Identitas Sekolah & Judul -->
+            <div class="flex items-center gap-4 text-center sm:text-left">
+                <div class="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br from-sky-500 via-cyan-400 to-teal-400 flex items-center justify-center text-white text-3xl shadow-lg border-2 border-white shrink-0">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs md:text-sm font-extrabold tracking-wide mb-1">
+                        <i class="fa-solid fa-school"></i> SMPS NURUL FITRI • INFORMATIKA KELAS 9 (FASE D)
+                    </div>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-sky-700 via-cyan-600 to-teal-600 bg-clip-text text-transparent dark:from-cyan-300 dark:to-sky-200">
+                        Media Belajar Berpikir Komputasional
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Kontrol Suasana Langit (Pagi / Senja / Malam / Otomatis) -->
+            <div class="flex flex-wrap items-center justify-center gap-2 bg-sky-900/10 dark:bg-slate-800/80 p-2 rounded-2xl border border-cyan-300/50">
+                <span class="text-xs font-bold uppercase tracking-wider px-2 text-sky-800 dark:text-cyan-300 hidden sm:inline">
+                    <i class="fa-solid fa-cloud-sun mr-1"></i> Suasana:
+                </span>
+                <button onclick="setSkyTheme('morning')" id="btn-sky-morning" class="px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-amber-400 text-amber-950 shadow">
+                    <i class="fa-solid fa-sun"></i> Pagi
+                </button>
+                <button onclick="setSkyTheme('sunset')" id="btn-sky-sunset" class="px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-white/70 text-slate-700 hover:bg-orange-200">
+                    <i class="fa-solid fa-mountain-sun"></i> Senja
+                </button>
+                <button onclick="setSkyTheme('night')" id="btn-sky-night" class="px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-white/70 text-slate-700 hover:bg-indigo-200">
+                    <i class="fa-solid fa-moon"></i> Malam
+                </button>
+                <button onclick="toggleAutoSky()" id="btn-sky-auto" title="Ganti otomatis tiap 25 detik" class="px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-white/70 text-slate-700 hover:bg-cyan-200">
+                    <i class="fa-solid fa-rotate"></i> Auto
+                </button>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             NAVIGASI TAB SINGLE PAGE APPLICATION (6 MENU UTAMA)
+        ================================================================== -->
+        <nav aria-label="Menu Utama" class="mt-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <button onclick="switchTab('home')" data-tab="home" class="nav-btn active holo-card py-3 px-3 rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-house-chimney text-lg"></i>
+                    <span>Home</span>
+                </button>
+                <button onclick="switchTab('tujuan')" data-tab="tujuan" class="nav-btn holo-card py-3 px-3 rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-bullseye text-lg text-rose-500"></i>
+                    <span>Tujuan Belajar</span>
+                </button>
+                <button onclick="switchTab('materi')" data-tab="materi" class="nav-btn holo-card py-3 px-3 rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-book-open-reader text-lg text-emerald-500"></i>
+                    <span>Materi Lengkap</span>
+                </button>
+                <button onclick="switchTab('kuis')" data-tab="kuis" class="nav-btn holo-card py-3 px-3 rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-file-pen text-lg text-amber-500"></i>
+                    <span>Kuis (45 Soal)</span>
+                </button>
+                <button onclick="switchTab('dnd')" data-tab="dnd" class="nav-btn holo-card py-3 px-3 rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-puzzle-piece text-lg text-purple-500"></i>
+                    <span>Drag & Drop (30)</span>
+                </button>
+                <button onclick="switchTab('tentang')" data-tab="tentang" class="nav-btn holo-card py-3 px-3 rounded-2xl font-bold text-base flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-id-card-clip text-lg text-cyan-500"></i>
+                    <span>Tentang</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         KONTEN UTAMA SPA (6 SECTION TAB)
+    ====================================================================== -->
+    <main class="relative z-10 flex-grow max-w-7xl mx-auto w-full px-4 py-6">
+
+        <!-- =================================================================
+             TAB 1: HOME (BERANDA)
+        ================================================================== -->
+        <section id="tab-home" class="tab-content space-y-6">
+            <!-- Hero Banner dengan Ilustrasi Kartun Edukatif -->
+            <div class="holo-card rounded-3xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400 text-sky-800 dark:text-cyan-300 font-bold text-sm">
+                        <i class="fa-solid fa-sparkles text-amber-500"></i> Selamat Datang Siswa-Siswi Kelas 9!
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                        Pecahkan Masalah Rumit Jadi <span class="text-sky-600 dark:text-cyan-400 underline decoration-wavy decoration-amber-400">Mudah & Logis!</span>
+                    </h2>
+                    <p class="text-lg md:text-xl opacity-90">
+                        Halo anak-anak hebat <strong>SMPS Nurul Fitri</strong>! Bersama Bapak <strong>Indra Nuryana, S.H</strong>, mari kita jelajahi dunia <em>Berpikir Komputasional (Computational Thinking)</em>—cara berpikir cerdas seperti ilmuwan komputer untuk menyelesaikan tantangan sehari-hari.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="switchTab('materi')" class="py-3.5 px-7 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-700 hover:to-cyan-600 text-white font-extrabold text-lg shadow-lg shadow-cyan-500/30 flex items-center gap-3 transition transform hover:-translate-y-1">
+                            <i class="fa-solid fa-rocket"></i> Mulai Belajar Materi
+                        </button>
+                        <button onclick="switchTab('kuis')" class="py-3.5 px-7 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-lg shadow-lg flex items-center gap-3 transition transform hover:-translate-y-1">
+                            <i class="fa-solid fa-gamepad"></i> Tantangan 45 Kuis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi Kartun Edukatif Siswa & Robot Hologram (SVG) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <svg viewBox="0 0 400 360" class="w-full h-auto drop-shadow-xl">
+                            <!-- Lingkaran Hologram Belakang -->
+                            <circle cx="200" cy="180" r="150" fill="url(#holoGrad)" opacity="0.25"/>
+                            <circle cx="200" cy="180" r="120" fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="12 8"/>
+                            <defs>
+                                <linearGradient id="holoGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#00e5ff"/>
+                                    <stop offset="100%" stop-color="#0284c7"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Meja Belajar Kayu -->
+                            <rect x="40" y="275" width="320" height="22" rx="11" fill="#d97706"/>
+                            <rect x="65" y="297" width="18" height="45" rx="6" fill="#b45309"/>
+                            <rect x="317" y="297" width="18" height="45" rx="6" fill="#b45309"/>
+                            <!-- Karakter Siswa SMP Ceria -->
+                            <circle cx="155" cy="150" r="46" fill="#fed7aa"/>
+                            <!-- Rambut / Peci / Jilbab Ramah Anak -->
+                            <path d="M108,145 C108,105 202,105 202,145 C202,125 180,115 155,115 C130,115 108,125 108,145 Z" fill="#1e293b"/>
+                            <!-- Mata & Senyum -->
+                            <circle cx="140" cy="148" r="5" fill="#0f172a"/>
+                            <circle cx="170" cy="148" r="5" fill="#0f172a"/>
+                            <path d="M142,166 Q155,180 168,166" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Seragam SMP Biru Putih -->
+                            <path d="M102,275 L115,205 Q155,192 195,205 L208,275 Z" fill="#ffffff"/>
+                            <path d="M105,245 L205,245 L208,275 L102,275 Z" fill="#0284c7"/>
+                            <!-- Laptop Hologram -->
+                            <polygon points="185,275 275,275 290,220 200,220" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+                            <rect x="175" y="270" width="110" height="8" rx="4" fill="#0f172a"/>
+                            <!-- Maskot Robot Kecil Sahabat Informatika -->
+                            <rect x="275" y="135" width="70" height="58" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+                            <line x1="310" y1="135" x2="310" y2="112" stroke="#0284c7" stroke-width="4"/>
+                            <circle cx="310" cy="108" r="8" fill="#f59e0b"/>
+                            <circle cx="295" cy="160" r="7" fill="#06b6d4"/>
+                            <circle cx="325" cy="160" r="7" fill="#06b6d4"/>
+                            <path d="M298,176 Q310,184 322,176" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Ikon Simbol Algoritma Melayang -->
+                            <rect x="65" y="75" width="44" height="44" rx="12" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+                            <text x="87" y="104" text-anchor="middle" font-size="22" font-weight="bold" fill="#854d0e">{ }</text>
+                            <circle cx="255" cy="75" r="22" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/>
+                            <text x="255" y="82" text-anchor="middle" font-size="18" font-weight="bold" fill="#166534">101</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Ringkasan Aktivitas Belajar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div onclick="switchTab('tujuan')" class="holo-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Capaian Fase D</h3>
+                    <p class="text-base opacity-85">Pahami target kompetensi Informatika kelas 9 sesuai Kurikulum Merdeka.</p>
+                </div>
+
+                <div onclick="switchTab('materi')" class="holo-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">4 Pilar & Struktur Data</h3>
+                    <p class="text-base opacity-85">Pelajari Dekomposisi, Pola, Abstraksi, Algoritma, Tree, Graph & Logika.</p>
+                </div>
+
+                <div onclick="switchTab('kuis')" class="holo-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">45 Soal Evaluasi</h3>
+                    <p class="text-base opacity-85">Latihan soal lengkap dari dasar hingga HOTS lengkap dengan sertifikat nilai.</p>
+                </div>
+
+                <div onclick="switchTab('dnd')" class="holo-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-hand-pointer"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">30 Kartu Drag & Drop</h3>
+                    <p class="text-base opacity-85">Permainan interaktif mengelompokkan konsep Berpikir Komputasional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 2: TUJUAN PEMBELAJARAN LENGKAP (FASE D KELAS 9)
+        ================================================================== -->
+        <section id="tab-tujuan" class="tab-content hidden space-y-6">
+            <div class="holo-card rounded-3xl p-6 md:p-8">
+                <div class="flex items-center gap-4 border-b-2 border-cyan-300/50 pb-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold">Capaian & Tujuan Pembelajaran</h2>
+                        <p class="text-base opacity-80">Kurikulum Merdeka • Mata Pelajaran Informatika Kelas IX (Fase D)</p>
+                    </div>
+                </div>
+
+                <!-- Kotak Capaian Pembelajaran (CP) -->
+                <div class="bg-gradient-to-r from-sky-500/15 to-cyan-500/15 border-2 border-cyan-400 rounded-2xl p-6 mb-8">
+                    <h3 class="text-xl font-extrabold text-sky-800 dark:text-cyan-300 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-star text-amber-500"></i> Capaian Pembelajaran (CP) Elemen Berpikir Komputasional (BK)
+                    </h3>
+                    <p class="text-lg leading-relaxed">
+                        Pada akhir Fase D (Kelas 9 SMP), peserta didik mampu memahami konsep himpunan data terstruktur dalam kehidupan sehari-hari, memahami konsep lembar kerja pengolah data, menerapkan berpikir komputasional dalam menyelesaikan persoalan yang mengandung himpunan data berstruktur kompleks dan bervolume tidak kecil, serta menuliskan sekumpulan instruksi dengan menggunakan sekumpulan kosakata terbatas atau simbol dalam format pseudocode/flowchart.
+                    </p>
+                </div>
+
+                <!-- Daftar Tujuan Pembelajaran (TP) Kelas 9 -->
+                <h3 class="text-2xl font-extrabold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-emerald-500"></i> Rincian Tujuan Pembelajaran (TP) Siswa:
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="p-5 rounded-2xl bg-white/70 dark:bg-slate-800/70 border-2 border-sky-300 flex gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 text-lg">1</span>
+                        <div>
+                            <h4 class="font-bold text-lg text-sky-800 dark:text-cyan-300">Menerapkan 4 Pilar Berpikir Komputasional</h4>
+                            <p class="text-base mt-1">Siswa mampu menguraikan masalah kompleks menggunakan <strong>Dekomposisi</strong>, menemukan kesamaan melalui <strong>Pengenalan Pola</strong>, menyaring informasi penting lewat <strong>Abstraksi</strong>, dan menyusun langkah solusi dengan <strong>Algoritma</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/70 dark:bg-slate-800/70 border-2 border-teal-300 flex gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-teal-600 text-white font-extrabold flex items-center justify-center shrink-0 text-lg">2</span>
+                        <div>
+                            <h4 class="font-bold text-lg text-teal-800 dark:text-teal-300">Memahami Struktur Data Pohon (Tree) & Graf (Graph)</h4>
+                            <p class="text-base mt-1">Siswa mampu memodelkan hubungan hierarkis menggunakan struktur data <strong>Tree</strong> (seperti silsilah dan folder) serta hubungan jaringan menggunakan <strong>Graph</strong> (seperti rute perjalanan terpendek).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/70 dark:bg-slate-800/70 border-2 border-amber-300 flex gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center shrink-0 text-lg">3</span>
+                        <div>
+                            <h4 class="font-bold text-lg text-amber-800 dark:text-amber-300">Menganalisis Ekspresi & Operasi Logika Boolean</h4>
+                            <p class="text-base mt-1">Siswa mampu mengevaluasi pernyataan benar (<em>True</em>) dan salah (<em>False</em>) menggunakan operator logika dasar <strong>AND, OR, NOT, dan XOR</strong> dalam pengambilan keputusan.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/70 dark:bg-slate-800/70 border-2 border-purple-300 flex gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center shrink-0 text-lg">4</span>
+                        <div>
+                            <h4 class="font-bold text-lg text-purple-800 dark:text-purple-300">Menyusun Algoritma dalam Pseudocode & Flowchart</h4>
+                            <p class="text-base mt-1">Siswa mampu merancang algoritma terstruktur (runtunan, percabangan, dan perulangan) serta menerjemahkannya ke dalam simbol <strong>Flowchart</strong> maupun tulisan <strong>Pseudocode</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profil Pelajar Pancasila -->
+                <div class="mt-8 p-5 rounded-2xl bg-emerald-500/15 border-2 border-emerald-400">
+                    <h4 class="font-extrabold text-lg text-emerald-800 dark:text-emerald-300 mb-2">
+                        <i class="fa-solid fa-seedling mr-2"></i> Dimensi Profil Pelajar Pancasila yang Dikembangkan:
+                    </h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Bernalar Kritis</span>
+                        <span class="px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">Kreatif</span>
+                        <span class="px-4 py-1.5 rounded-xl bg-amber-500 text-white font-bold text-sm">Mandiri</span>
+                        <span class="px-4 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">Bergotong Royong</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 3: MATERI LENGKAP & SIMULATOR INTERAKTIF
+        ================================================================== -->
+        <section id="tab-materi" class="tab-content hidden space-y-6">
+            <!-- Sub-Navigasi Bab Materi -->
+            <div class="holo-card rounded-3xl p-4 flex flex-wrap gap-2 justify-center">
+                <button onclick="switchSubMateri('bab1')" id="sub-btn-bab1" class="sub-materi-btn px-4 py-2.5 rounded-2xl font-bold bg-sky-600 text-white shadow transition">
+                    1. Konsep & 4 Pilar Utama
+                </button>
+                <button onclick="switchSubMateri('bab2')" id="sub-btn-bab2" class="sub-materi-btn px-4 py-2.5 rounded-2xl font-bold bg-white/80 text-slate-800 hover:bg-sky-100 transition">
+                    2. Struktur Data (Tree & Graph)
+                </button>
+                <button onclick="switchSubMateri('bab3')" id="sub-btn-bab3" class="sub-materi-btn px-4 py-2.5 rounded-2xl font-bold bg-white/80 text-slate-800 hover:bg-sky-100 transition">
+                    3. Ekspresi & Logika Boolean
+                </button>
+                <button onclick="switchSubMateri('bab4')" id="sub-btn-bab4" class="sub-materi-btn px-4 py-2.5 rounded-2xl font-bold bg-white/80 text-slate-800 hover:bg-sky-100 transition">
+                    4. Algoritma, Flowchart & Pseudocode
+                </button>
+            </div>
+
+            <!-- BAB 1: KONSEP & 4 PILAR BERPIKIR KOMPUTASIONAL -->
+            <div id="materi-bab1" class="sub-materi-content space-y-6">
+                <div class="holo-card rounded-3xl p-6 md:p-8">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-sky-700 dark:text-cyan-300 mb-3">
+                        <i class="fa-solid fa-lightbulb text-amber-400 mr-2"></i> Apa Itu Berpikir Komputasional?
+                    </h2>
+                    <p class="text-lg mb-4">
+                        <strong>Berpikir Komputasional (Computational Thinking)</strong> adalah metode menyelesaikan persoalan dengan menerapkan teknik ilmu komputer (informatika). Berpikir komputasional <em>bukan</em> berarti kita harus berpikir seperti robot, melainkan melatih otak manusia agar mampu merumuskan masalah dan menyusun solusinya secara sistematis, efektif, dan efisien sehingga dapat dijalankan oleh manusia maupun komputer.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-amber-100/80 dark:bg-amber-900/40 border-l-8 border-amber-500 text-amber-950 dark:text-amber-100">
+                        <strong><i class="fa-solid fa-circle-exclamation mr-1"></i> Ingat Ya!</strong> Berpikir komputasional bisa diterapkan tanpa komputer sekalipun—mulai dari merencanakan jadwal belajar, memasak nasi goreng, hingga mengatur rute perjalanan wisata sekolah!
+                    </div>
+                </div>
+
+                <!-- 4 Pilar Utama dengan Contoh Mendalam -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pilar 1: Dekomposisi -->
+                    <div class="holo-card rounded-3xl p-6 border-t-8 border-t-rose-500">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </span>
+                            <h3 class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">1. Dekomposisi (Decomposition)</h3>
+                        </div>
+                        <p class="mb-4">
+                            <strong>Pengertian:</strong> Proses memecah masalah besar dan kompleks menjadi bagian-bagian kecil yang lebih sederhana, spesifik, dan mudah dikelola atau dikerjakan satu per satu.
+                        </p>
+                        <div class="bg-rose-50 dark:bg-slate-800/90 p-4 rounded-2xl border border-rose-200 dark:border-rose-700 space-y-2">
+                            <p class="font-bold text-rose-700 dark:text-rose-300"><i class="fa-solid fa-motorcycle mr-1"></i> Contoh 1 (Aplikasi Ojek Online):</p>
+                            <p class="text-base">Membuat aplikasi ojek online dipecah menjadi modul kecil: fitur pendaftaran akun, peta GPS lokasi, perhitungan tarif otomatis, fitur chat driver, dan pembayaran digital.</p>
+                            <p class="font-bold text-rose-700 dark:text-rose-300 pt-2"><i class="fa-solid fa-school mr-1"></i> Contoh 2 (Acara Pentas Seni SMPS Nurul Fitri):</p>
+                            <p class="text-base">Panitia membagi tugas menjadi seksi acara, seksi konsumsi, seksi perlengkapan panggung, seksi dekorasi, dan seksi dokumentasi.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 2: Pengenalan Pola -->
+                    <div class="holo-card rounded-3xl p-6 border-t-8 border-t-amber-500">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-solid fa-shapes"></i>
+                            </span>
+                            <h3 class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">2. Pengenalan Pola (Pattern Recognition)</h3>
+                        </div>
+                        <p class="mb-4">
+                            <strong>Pengertian:</strong> Kemampuan mengamati dan menemukan kesamaan, keteraturan, atau kecenderungan yang berulang di dalam data maupun di antara berbagai masalah yang berbeda.
+                        </p>
+                        <div class="bg-amber-50 dark:bg-slate-800/90 p-4 rounded-2xl border border-amber-200 dark:border-amber-700 space-y-2">
+                            <p class="font-bold text-amber-700 dark:text-amber-300"><i class="fa-solid fa-cart-shopping mr-1"></i> Contoh 1 (Rekomendasi E-Commerce):</p>
+                            <p class="text-base">Toko online mengenali pola bahwa pembeli yang membeli <em>buku tulis</em> dan <em>pulpen</em> biasanya juga mencari <em>tempat pensil</em>, sehingga sistem otomatis menawarkannya.</p>
+                            <p class="font-bold text-amber-700 dark:text-amber-300 pt-2"><i class="fa-solid fa-cloud-rain mr-1"></i> Contoh 2 (Prediksi Cuaca & Lalu Lintas):</p>
+                            <p class="text-base">Mengenali pola bahwa jalan raya di depan sekolah selalu macet setiap hari Senin pukul 06.45–07.15 WIB.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 3: Abstraksi -->
+                    <div class="holo-card rounded-3xl p-6 border-t-8 border-t-emerald-500">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-solid fa-filter"></i>
+                            </span>
+                            <h3 class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">3. Abstraksi (Abstraction)</h3>
+                        </div>
+                        <p class="mb-4">
+                            <strong>Pengertian:</strong> Proses menyaring dan memusatkan perhatian hanya pada informasi yang penting dan relevan, serta mengabaikan detail rumit yang tidak diperlukan.
+                        </p>
+                        <div class="bg-emerald-50 dark:bg-slate-800/90 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-700 space-y-2">
+                            <p class="font-bold text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-map-location-dot mr-1"></i> Contoh 1 (Peta Digital / Google Maps):</p>
+                            <p class="text-base">Peta navigasi hanya menampilkan garis jalan, nama jalan, dan titik kemacetan, tanpa menggambar warna cat rumah warga atau jumlah pohon di pinggir jalan.</p>
+                            <p class="font-bold text-emerald-700 dark:text-emerald-300 pt-2"><i class="fa-solid fa-id-card mr-1"></i> Contoh 2 (Kartu Pelajar):</p>
+                            <p class="text-base">Kartu pelajar hanya mencantumkan Nama, NISN, Tempat/Tanggal Lahir, dan Foto—tidak mencantumkan makanan favorit atau hobi siswa.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 4: Algoritma -->
+                    <div class="holo-card rounded-3xl p-6 border-t-8 border-t-sky-500">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-solid fa-shoe-prints"></i>
+                            </span>
+                            <h3 class="text-2xl font-extrabold text-sky-600 dark:text-sky-400">4. Algoritma (Algorithm)</h3>
+                        </div>
+                        <p class="mb-4">
+                            <strong>Pengertian:</strong> Menyusun serangkaian instruksi atau langkah-langkah logis yang terurut secara jelas dan pasti (tidak ambigu) untuk menyelesaikan suatu permasalahan dari awal hingga akhir.
+                        </p>
+                        <div class="bg-sky-50 dark:bg-slate-800/90 p-4 rounded-2xl border border-sky-200 dark:border-sky-700 space-y-2">
+                            <p class="font-bold text-sky-700 dark:text-sky-300"><i class="fa-solid fa-money-bill-wave mr-1"></i> Contoh 1 (Mesin ATM):</p>
+                            <p class="text-base">Masukkan kartu → Pilih bahasa → Input PIN 6 digit → Pilih menu Tarik Tunai → Masukkan nominal → Ambil uang → Ambil kartu.</p>
+                            <p class="font-bold text-sky-700 dark:text-sky-300 pt-2"><i class="fa-solid fa-utensils mr-1"></i> Contoh 2 (Resep Masakan):</p>
+                            <p class="text-base">Langkah memasak mie instan secara berurutan agar matang sempurna dan tidak hancur.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAB 2: STRUKTUR DATA (TREE DAN GRAPH) -->
+            <div id="materi-bab2" class="sub-materi-content hidden space-y-6">
+                <div class="holo-card rounded-3xl p-6 md:p-8">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-teal-700 dark:text-teal-300 mb-3">
+                        <i class="fa-solid fa-network-wired text-cyan-500 mr-2"></i> Struktur Data Non-Linear: Pohon (Tree) & Graf (Graph)
+                    </h2>
+                    <p class="text-lg mb-4">
+                        Di kelas 9, kita mempelajari bagaimana data yang kompleks disusun agar cepat dicari dan diproses. Dua struktur data terpenting dalam kehidupan modern adalah <strong>Pohon (Tree)</strong> dan <strong>Graf (Graph)</strong>.
+                    </p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+                        <!-- Penjelasan & Visual SVG TREE -->
+                        <div class="bg-white/80 dark:bg-slate-800/80 p-6 rounded-3xl border-2 border-emerald-400 space-y-4">
+                            <h3 class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">
+                                <i class="fa-solid fa-tree mr-2"></i> A. Struktur Data Pohon (Tree)
+                            </h3>
+                            <p class="text-base">
+                                <strong>Tree</strong> adalah struktur data <strong>hierarkis (bertingkat)</strong> yang terdiri dari simpul (<em>node</em>) yang terhubung oleh cabang (<em>edge</em>) tanpa membentuk siklus tertutup.
+                            </p>
+                            <ul class="list-disc pl-6 space-y-1 text-base">
+                                <li><strong>Root (Akar):</strong> Simpul paling atas (contoh: Kepala Sekolah / Folder Utama).</li>
+                                <li><strong>Parent & Child:</strong> Simpul induk yang memiliki simpul cabang di bawahnya.</li>
+                                <li><strong>Leaf (Daun):</strong> Simpul paling bawah yang tidak memiliki anak lagi.</li>
+                                <li><strong>Contoh Nyata:</strong> Struktur organisasi OSIS, silsilah keluarga, folder file di komputer (Drive C: → Dokumen → Tugas IPA).</li>
+                            </ul>
+                            <!-- Ilustrasi SVG Tree Organisasi -->
+                            <div class="bg-emerald-50 dark:bg-slate-900 p-4 rounded-2xl border border-emerald-300 text-center">
+                                <p class="text-sm font-bold text-emerald-800 dark:text-emerald-300 mb-2">Visualisasi Struktur Tree (Folder Komputer):</p>
+                                <svg viewBox="0 0 360 190" class="w-full max-w-sm mx-auto">
+                                    <!-- Garis Cabang -->
+                                    <line x1="180" y1="35" x2="95" y2="95" stroke="#10b981" stroke-width="3"/>
+                                    <line x1="180" y1="35" x2="265" y2="95" stroke="#10b981" stroke-width="3"/>
+                                    <line x1="95" y1="95" x2="50" y2="155" stroke="#10b981" stroke-width="3"/>
+                                    <line x1="95" y1="95" x2="140" y2="155" stroke="#10b981" stroke-width="3"/>
+                                    <line x1="265" y1="95" x2="265" y2="155" stroke="#10b981" stroke-width="3"/>
+                                    <!-- Root -->
+                                    <rect x="125" y="10" width="110" height="32" rx="10" fill="#059669"/>
+                                    <text x="180" y="31" text-anchor="middle" fill="white" font-size="13" font-weight="bold">ROOT (Data D:)</text>
+                                    <!-- Child Level 1 -->
+                                    <rect x="45" y="80" width="100" height="30" rx="8" fill="#0284c7"/>
+                                    <text x="95" y="100" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Sekolah</text>
+                                    <rect x="215" y="80" width="100" height="30" rx="8" fill="#0284c7"/>
+                                    <text x="265" y="100" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Foto</text>
+                                    <!-- Leaf Level 2 -->
+                                    <rect x="10" y="145" width="80" height="28" rx="8" fill="#f59e0b"/>
+                                    <text x="50" y="164" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Informatika</text>
+                                    <rect x="100" y="145" width="80" height="28" rx="8" fill="#f59e0b"/>
+                                    <text x="140" y="164" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Matematika</text>
+                                    <rect x="220" y="145" width="90" height="28" rx="8" fill="#f59e0b"/>
+                                    <text x="265" y="164" text-anchor="middle" fill="white" font-size="11" font-weight="bold">StudyTour.jpg</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Penjelasan & Visual SVG GRAPH -->
+                        <div class="bg-white/80 dark:bg-slate-800/80 p-6 rounded-3xl border-2 border-sky-400 space-y-4">
+                            <h3 class="text-2xl font-extrabold text-sky-700 dark:text-sky-300">
+                                <i class="fa-solid fa-diagram-project mr-2"></i> B. Struktur Data Graf (Graph)
+                            </h3>
+                            <p class="text-base">
+                                <strong>Graph</strong> adalah struktur data berbentuk <strong>jaringan</strong> yang terdiri dari kumpulan titik/simpul (<em>Vertex / Node</em>) yang dihubungkan oleh garis/sisi (<em>Edge</em>) secara bebas (boleh membentuk siklus/lingkaran).
+                            </p>
+                            <ul class="list-disc pl-6 space-y-1 text-base">
+                                <li><strong>Vertex (Simpul):</strong> Objek atau lokasi (misalnya: Rumah, Sekolah, Pasar, Perpustakaan).</li>
+                                <li><strong>Edge (Sisi):</strong> Jalur penghubung antar simpul (bisa memiliki bobot jarak/waktu).</li>
+                                <li><strong>Contoh Nyata:</strong> Peta rute jalan raya (Google Maps), jaringan pertemanan media sosial, jaringan kabel listrik, dan rute kereta api.</li>
+                            </ul>
+                            <!-- Ilustrasi SVG Graph Rute -->
+                            <div class="bg-sky-50 dark:bg-slate-900 p-4 rounded-2xl border border-sky-300 text-center">
+                                <p class="text-sm font-bold text-sky-800 dark:text-sky-300 mb-2">Visualisasi Struktur Graph (Peta Rute Antar Tempat):</p>
+                                <svg viewBox="0 0 360 190" class="w-full max-w-sm mx-auto">
+                                    <!-- Edge dengan bobot jarak -->
+                                    <line x1="65" y1="95" x2="175" y2="35" stroke="#0284c7" stroke-width="3"/>
+                                    <text x="110" y="55" fill="#0369a1" font-size="12" font-weight="bold">2 km</text>
+                                    <line x1="65" y1="95" x2="175" y2="155" stroke="#0284c7" stroke-width="3"/>
+                                    <text x="110" y="142" fill="#0369a1" font-size="12" font-weight="bold">4 km</text>
+                                    <line x1="175" y1="35" x2="175" y2="155" stroke="#0284c7" stroke-width="3" stroke-dasharray="5 5"/>
+                                    <text x="195" y="98" fill="#0369a1" font-size="12" font-weight="bold">3 km</text>
+                                    <line x1="175" y1="35" x2="295" y2="95" stroke="#0284c7" stroke-width="3"/>
+                                    <text x="242" y="55" fill="#0369a1" font-size="12" font-weight="bold">3 km</text>
+                                    <line x1="175" y1="155" x2="295" y2="95" stroke="#0284c7" stroke-width="3"/>
+                                    <text x="242" y="142" fill="#0369a1" font-size="12" font-weight="bold">1 km</text>
+                                    <!-- Vertex -->
+                                    <circle cx="65" cy="95" r="26" fill="#0ea5e9"/>
+                                    <text x="65" y="99" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Rumah</text>
+                                    <circle cx="175" cy="35" r="24" fill="#8b5cf6"/>
+                                    <text x="175" y="39" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Pasar</text>
+                                    <circle cx="175" cy="155" r="24" fill="#ec4899"/>
+                                    <text x="175" y="159" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Taman</text>
+                                    <circle cx="295" cy="95" r="26" fill="#10b981"/>
+                                    <text x="295" y="99" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Sekolah</text>
+                                </svg>
+                                <p class="text-xs mt-1 text-slate-600 dark:text-slate-400">Rute terpendek Rumah → Sekolah via Pasar = 2 + 3 = <strong>5 km</strong> (sama dengan via Taman: 4 + 1 = 5 km).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAB 3: EKSPRESI DAN OPERASI LOGIKA BOOLEAN + SIMULATOR -->
+            <div id="materi-bab3" class="sub-materi-content hidden space-y-6">
+                <div class="holo-card rounded-3xl p-6 md:p-8">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-purple-700 dark:text-purple-300 mb-3">
+                        <i class="fa-solid fa-microchip text-cyan-500 mr-2"></i> Ekspresi dan Operasi Logika (Boolean)
+                    </h2>
+                    <p class="text-lg mb-6">
+                        Komputer bekerja menggunakan logika biner yang hanya memiliki dua nilai kebenaran: <strong>TRUE (1 / Benar / Nyala)</strong> dan <strong>FALSE (0 / Salah / Mati)</strong>. Kita menggabungkan kondisi menggunakan operator logika berikut:
+                    </p>
+
+                    <!-- Tabel Ringkas Operator Logika -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        <div class="p-4 rounded-2xl bg-sky-500/15 border-2 border-sky-400">
+                            <h4 class="font-extrabold text-xl text-sky-700 dark:text-cyan-300">1. AND (DAN)</h4>
+                            <p class="text-base mt-1">Bernilai <strong>TRUE</strong> hanya jika <strong>SEMUA</strong> masukan bernilai TRUE.</p>
+                            <p class="text-sm mt-2 font-semibold text-sky-900 dark:text-sky-200">Contoh: Lulus ujian jika Nilai >= 75 <u>AND</u> Kehadiran >= 80%.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-400">
+                            <h4 class="font-extrabold text-xl text-emerald-700 dark:text-emerald-300">2. OR (ATAU)</h4>
+                            <p class="text-base mt-1">Bernilai <strong>TRUE</strong> jika <strong>SALAH SATU</strong> atau kedua masukan bernilai TRUE.</p>
+                            <p class="text-sm mt-2 font-semibold text-emerald-900 dark:text-emerald-200">Contoh: Boleh bayar memakai Uang Tunai <u>OR</u> Kartu E-Money.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-500/15 border-2 border-rose-400">
+                            <h4 class="font-extrabold text-xl text-rose-700 dark:text-rose-300">3. NOT (BUKAN)</h4>
+                            <p class="text-base mt-1">Membalikkan nilai kebenaran. Jika TRUE menjadi <strong>FALSE</strong>, jika FALSE menjadi <strong>TRUE</strong>.</p>
+                            <p class="text-sm mt-2 font-semibold text-rose-900 dark:text-rose-200">Contoh: Lampu jalan menyala otomatis saat <u>NOT</u> Siang.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-400">
+                            <h4 class="font-extrabold text-xl text-amber-700 dark:text-amber-300">4. XOR (Exclusive OR)</h4>
+                            <p class="text-base mt-1">Bernilai <strong>TRUE</strong> jika kedua masukan <strong>BERBEDA</strong> (satu True, satu False).</p>
+                            <p class="text-sm mt-2 font-semibold text-amber-900 dark:text-amber-200">Contoh: Memilih satu ekstrakurikuler: Pramuka <u>XOR</u> Paskibra.</p>
+                        </div>
+                    </div>
+
+                    <!-- SIMULATOR GERBANG LOGIKA INTERAKTIF -->
+                    <div class="bg-gradient-to-br from-slate-900 to-sky-950 text-white rounded-3xl p-6 border-2 border-cyan-400 shadow-xl">
+                        <h3 class="text-xl md:text-2xl font-extrabold text-cyan-300 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-flask"></i> Laboratorium Mini: Simulator Gerbang Logika
+                        </h3>
+                        <p class="text-base text-sky-100 mb-5">Klik tombol Sakelar A, Sakelar B, dan jenis Gerbang Logika di bawah untuk melihat apakah lampu menyala (TRUE) atau padam (FALSE)!</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                            <!-- Input Sakelar -->
+                            <div class="space-y-4 bg-white/10 p-4 rounded-2xl">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-lg">Input A:</span>
+                                    <button id="sim-in-a" onclick="toggleSimInput('A')" class="px-5 py-2 rounded-xl font-extrabold bg-emerald-500 text-white shadow-lg transition">
+                                        TRUE (1)
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between" id="sim-row-b">
+                                    <span class="font-bold text-lg">Input B:</span>
+                                    <button id="sim-in-b" onclick="toggleSimInput('B')" class="px-5 py-2 rounded-xl font-extrabold bg-rose-500 text-white shadow-lg transition">
+                                        FALSE (0)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Pilih Gerbang -->
+                            <div class="bg-white/10 p-4 rounded-2xl text-center">
+                                <label for="sim-gate" class="block font-bold text-cyan-300 mb-2">Pilih Operator Logika:</label>
+                                <select id="sim-gate" onchange="updateLogicSimulator()" class="w-full p-3 rounded-xl bg-slate-800 border-2 border-cyan-400 text-white font-extrabold text-lg text-center">
+                                    <option value="AND">AND (DAN)</option>
+                                    <option value="OR">OR (ATAU)</option>
+                                    <option value="NOT">NOT A (INGKARAN A)</option>
+                                    <option value="XOR">XOR (EKSKLUSIF ATAU)</option>
+                                </select>
+                            </div>
+
+                            <!-- Output Lampu -->
+                            <div class="bg-white/10 p-4 rounded-2xl text-center flex flex-col items-center">
+                                <div id="sim-bulb" class="w-16 h-16 rounded-full bg-slate-700 flex items-center justify-center text-3xl mb-2 transition-all duration-300">
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                </div>
+                                <span class="text-sm text-sky-200">Hasil Output:</span>
+                                <span id="sim-result-text" class="text-2xl font-extrabold text-rose-400">FALSE (0 - Padam)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAB 4: ALGORITMA, PSEUDOCODE DAN FLOWCHART -->
+            <div id="materi-bab4" class="sub-materi-content hidden space-y-6">
+                <div class="holo-card rounded-3xl p-6 md:p-8">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-sky-700 dark:text-cyan-300 mb-3">
+                        <i class="fa-solid fa-code-branch text-amber-500 mr-2"></i> Representasi Algoritma: Pseudocode & Flowchart
+                    </h2>
+                    <p class="text-lg mb-6">
+                        Agar algoritma mudah dipahami sebelum ditulis menjadi kode program komputer (seperti Python atau C++), programmer menuliskannya menggunakan <strong>Pseudocode</strong> (kode semu berbahasa manusia terstruktur) atau <strong>Flowchart</strong> (diagram alir bersimbol standar).
+                    </p>
+
+                    <!-- Simbol Dasar Flowchart -->
+                    <h3 class="text-xl font-extrabold mb-3">1. Simbol-Simbol Utama Flowchart:</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-800 border-2 border-sky-300 text-center">
+                            <div class="w-24 h-10 mx-auto mb-2 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-sm">Mulai/Selesai</div>
+                            <h4 class="font-extrabold">Terminator (Oval)</h4>
+                            <p class="text-sm mt-1">Menandai titik awal (Start) dan akhir (End) program.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-800 border-2 border-sky-300 text-center">
+                            <div class="w-24 h-10 mx-auto mb-2 bg-sky-500 text-white font-bold flex items-center justify-center text-sm transform -skew-x-12">Input/Output</div>
+                            <h4 class="font-extrabold">Jajar Genjang</h4>
+                            <p class="text-sm mt-1">Proses memasukkan data (Input) atau menampilkan hasil (Output).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-800 border-2 border-sky-300 text-center">
+                            <div class="w-24 h-10 mx-auto mb-2 rounded-md bg-indigo-500 text-white font-bold flex items-center justify-center text-sm">Proses</div>
+                            <h4 class="font-extrabold">Persegi Panjang</h4>
+                            <p class="text-sm mt-1">Menunjukkan pengolahan data atau perhitungan rumus.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-800 border-2 border-sky-300 text-center">
+                            <div class="w-12 h-12 mx-auto mb-2 bg-amber-500 text-white font-bold flex items-center justify-center text-xs transform rotate-45"><span class="-rotate-45">Ya/Tdk</span></div>
+                            <h4 class="font-extrabold">Decision (Belah Ketupat)</h4>
+                            <p class="text-sm mt-1">Percabangan kondisi logika dengan jawaban Ya (True) atau Tidak (False).</p>
+                        </div>
+                    </div>
+
+                    <!-- Studi Kasus Perbandingan Pseudocode vs Flowchart -->
+                    <h3 class="text-xl font-extrabold mb-3">2. Studi Kasus: Menentukan Kelulusan Nilai Informatika (KKM = 75)</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Contoh Pseudocode -->
+                        <div class="bg-slate-900 text-cyan-200 p-6 rounded-3xl font-mono text-base border-2 border-cyan-500">
+                            <div class="text-amber-400 font-bold mb-3 font-sans text-lg"><i class="fa-solid fa-file-code mr-2"></i> Bentuk Pseudocode:</div>
+                            <pre class="whitespace-pre-wrap leading-relaxed">PROGRAM Cek_Kelulusan_Informatika
+DEKLARASI
+    nilai : INTEGER
+
+ALGORITMA
+    MULAI
+    BACA(nilai)
+    JIKA (nilai >= 75) MAKA
+        TULIS("Selamat! Kamu Lulus")
+    SELAIN ITU
+        TULIS("Tetap Semangat, Ikut Remedial")
+    AKHIR_JIKA
+    SELESAI</pre>
+                        </div>
+
+                        <!-- Contoh Visual Flowchart SVG -->
+                        <div class="bg-white/90 dark:bg-slate-800 p-6 rounded-3xl border-2 border-sky-400 flex flex-col items-center">
+                            <div class="text-sky-800 dark:text-cyan-300 font-bold mb-2 text-lg"><i class="fa-solid fa-diagram-next mr-2"></i> Bentuk Flowchart:</div>
+                            <svg viewBox="0 0 340 270" class="w-full max-w-xs">
+                                <!-- Start -->
+                                <rect x="115" y="5" width="110" height="30" rx="15" fill="#10b981"/>
+                                <text x="170" y="25" text-anchor="middle" fill="white" font-size="12" font-weight="bold">MULAI</text>
+                                <line x1="170" y1="35" x2="170" y2="55" stroke="#0284c7" stroke-width="2.5"/>
+                                <!-- Input -->
+                                <polygon points="115,55 235,55 220,85 100,85" fill="#0ea5e9"/>
+                                <text x="168" y="75" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Input Nilai</text>
+                                <line x1="170" y1="85" x2="170" y2="105" stroke="#0284c7" stroke-width="2.5"/>
+                                <!-- Decision -->
+                                <polygon points="170,105 230,140 170,175 110,140" fill="#f59e0b"/>
+                                <text x="170" y="144" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Nilai &gt;= 75?</text>
+                                <!-- Cabang Ya -->
+                                <line x1="110" y1="140" x2="65" y2="140" stroke="#10b981" stroke-width="2.5"/>
+                                <line x1="65" y1="140" x2="65" y2="185" stroke="#10b981" stroke-width="2.5"/>
+                                <text x="82" y="133" fill="#059669" font-size="11" font-weight="bold">YA</text>
+                                <rect x="10" y="185" width="110" height="32" rx="6" fill="#0284c7"/>
+                                <text x="65" y="205" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Tampil: Lulus</text>
+                                <!-- Cabang Tidak -->
+                                <line x1="230" y1="140" x2="275" y2="140" stroke="#ef4444" stroke-width="2.5"/>
+                                <line x1="275" y1="140" x2="275" y2="185" stroke="#ef4444" stroke-width="2.5"/>
+                                <text x="242" y="133" fill="#dc2626" font-size="11" font-weight="bold">TIDAK</text>
+                                <rect x="220" y="185" width="110" height="32" rx="6" fill="#e11d48"/>
+                                <text x="275" y="205" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Tampil: Remedial</text>
+                                <!-- Ke End -->
+                                <line x1="65" y1="217" x2="65" y2="245" stroke="#0284c7" stroke-width="2"/>
+                                <line x1="275" y1="217" x2="275" y2="245" stroke="#0284c7" stroke-width="2"/>
+                                <line x1="65" y1="245" x2="275" y2="245" stroke="#0284c7" stroke-width="2"/>
+                                <rect x="115" y="232" width="110" height="28" rx="14" fill="#10b981"/>
+                                <text x="170" y="250" text-anchor="middle" fill="white" font-size="12" font-weight="bold">SELESAI</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 4: KUIS INTERAKTIF (45 SOAL LENGKAP)
+        ================================================================== -->
+        <section id="tab-kuis" class="tab-content hidden space-y-6">
+            <!-- Layar Awal / Form Identitas Siswa -->
+            <div id="quiz-intro" class="holo-card rounded-3xl p-6 md:p-10 max-w-3xl mx-auto text-center space-y-6">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-4xl shadow-lg">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold">Evaluasi Berpikir Komputasional (45 Soal)</h2>
+                <p class="text-lg opacity-90">
+                    Uji pemahamanmu mengenai 4 Pilar Berpikir Komputasional, Struktur Data (Tree & Graph), Logika Boolean, dan Algoritma! Isi identitasmu terlebih dahulu untuk mendapatkan Sertifikat Hasil Belajar.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-xl mx-auto">
+                    <div>
+                        <label for="student-name" class="block font-bold mb-1">Nama Lengkap Siswa:</label>
+                        <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzan" class="w-full p-3.5 rounded-2xl border-2 border-cyan-400 bg-white text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-cyan-300">
+                    </div>
+                    <div>
+                        <label for="student-class" class="block font-bold mb-1">Kelas:</label>
+                        <select id="student-class" class="w-full p-3.5 rounded-2xl border-2 border-cyan-400 bg-white text-slate-900 font-bold focus:outline-none">
+                            <option value="IX - A">Kelas IX - A</option>
+                            <option value="IX - B">Kelas IX - B</option>
+                            <option value="IX - C">Kelas IX - C</option>
+                            <option value="IX - D">Kelas IX - D</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                    <button onclick="startQuiz()" class="py-4 px-8 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-700 hover:to-cyan-600 text-white font-extrabold text-xl shadow-xl transition transform hover:scale-105">
+                        <i class="fa-solid fa-play mr-2"></i> Mulai Mengerjakan 45 Soal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Pengerjaan Kuis -->
+            <div id="quiz-active" class="hidden space-y-6">
+                <!-- Bar Informasi & Progress -->
+                <div class="holo-card rounded-3xl p-4 md:p-6 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="px-4 py-1.5 rounded-xl bg-sky-600 text-white font-extrabold">
+                            Soal <span id="q-current-num">1</span> / 45
+                        </span>
+                        <span id="q-category-badge" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 text-sky-800 dark:text-cyan-300 font-bold text-sm">
+                            Kategori
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="text-base font-bold">
+                            <i class="fa-solid fa-check-double text-emerald-500 mr-1"></i> Terjawab: <span id="q-answered-count">0</span>/45
+                        </div>
+                        <div class="px-4 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-extrabold">
+                            <i class="fa-solid fa-stopwatch mr-1"></i> <span id="quiz-timer">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Soal + Navigator Nomor -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Kartu Soal Utama -->
+                    <div class="lg:col-span-8 holo-card rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6">
+                        <div>
+                            <p id="q-question-text" class="text-xl md:text-2xl font-bold leading-relaxed mb-6">
+                                Pertanyaan akan muncul di sini...
+                            </p>
+                            <div id="q-options-container" class="space-y-3.5">
+                                <!-- Pilihan A, B, C, D dirender oleh JS -->
+                            </div>
+                        </div>
+
+                        <!-- Tombol Navigasi Sebelumnya / Selanjutnya -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-cyan-200/50">
+                            <button onclick="prevQuestion()" id="btn-prev-q" class="py-3 px-6 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold transition disabled:opacity-40">
+                                <i class="fa-solid fa-arrow-left mr-2"></i> Sebelumnya
+                            </button>
+
+                            <button onclick="finishQuizConfirm()" class="py-3 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-md transition">
+                                <i class="fa-solid fa-flag-checkered mr-2"></i> Selesai & Lihat Nilai
+                            </button>
+
+                            <button onclick="nextQuestion()" id="btn-next-q" class="py-3 px-6 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold transition">
+                                Selanjutnya <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Navigasi 45 Nomor Soal -->
+                    <div class="lg:col-span-4 holo-card rounded-3xl p-5">
+                        <h3 class="font-extrabold text-lg mb-3 flex items-center justify-between">
+                            <span><i class="fa-solid fa-table-cells mr-2 text-cyan-500"></i> Navigasi Soal (1–45)</span>
+                        </h3>
+                        <div id="q-number-grid" class="grid grid-cols-5 sm:grid-cols-9 lg:grid-cols-5 gap-2 max-h-96 overflow-y-auto p-1">
+                            <!-- Tombol 1-45 dirender JS -->
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-cyan-200/50 flex flex-wrap gap-3 text-xs font-bold">
+                            <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-sky-600 inline-block"></span> Aktif</span>
+                            <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Sudah Dijawab</span>
+                            <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Belum</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area Hasil & Sertifikat Kuis -->
+            <div id="quiz-result" class="hidden space-y-6">
+                <div id="certificate-area" class="holo-card rounded-3xl p-6 md:p-10 max-w-4xl mx-auto border-4 border-amber-400 text-center space-y-5">
+                    <div class="inline-block px-5 py-1.5 rounded-full bg-amber-400 text-amber-950 font-extrabold text-sm tracking-wider">
+                        SERTIFIKAT EVALUASI PEMBELAJARAN • SMPS NURUL FITRI
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-sky-800 dark:text-cyan-300">Hasil Evaluasi Berpikir Komputasional</h2>
+                    <p class="text-lg">Diberikan kepada siswa berprestasi:</p>
+                    <div class="py-2">
+                        <h3 id="res-student-name" class="text-3xl font-extrabold underline decoration-cyan-500">Nama Siswa</h3>
+                        <p id="res-student-class" class="text-xl font-bold text-sky-700 dark:text-cyan-400 mt-1">Kelas IX</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto my-4">
+                        <div class="p-4 rounded-2xl bg-sky-500/15 border-2 border-sky-400">
+                            <div class="text-sm font-bold opacity-80">Skor Akhir</div>
+                            <div id="res-score" class="text-4xl font-extrabold text-sky-600 dark:text-cyan-300">0</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-400">
+                            <div class="text-sm font-bold opacity-80">Jawaban Benar</div>
+                            <div id="res-correct" class="text-4xl font-extrabold text-emerald-600 dark:text-emerald-300">0 / 45</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-400">
+                            <div class="text-sm font-bold opacity-80">Predikat</div>
+                            <div id="res-grade" class="text-2xl font-extrabold text-amber-600 dark:text-amber-300 mt-1">Sangat Baik</div>
+                        </div>
+                    </div>
+
+                    <p id="res-feedback" class="text-lg italic max-w-2xl mx-auto">Pesan motivasi guru.</p>
+
+                    <div class="pt-4 text-sm opacity-80">
+                        Guru Mata Pelajaran Informatika: <strong>Indra Nuryana, S.H</strong> • SMPS Nurul Fitri
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Hasil -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="window.print()" class="py-3 px-6 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold shadow-lg transition">
+                        <i class="fa-solid fa-print mr-2"></i> Cetak / Simpan PDF Sertifikat
+                    </button>
+                    <button onclick="toggleReviewAnswers()" class="py-3 px-6 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow-lg transition">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i> Lihat Pembahasan 45 Soal
+                    </button>
+                    <button onclick="resetQuiz()" class="py-3 px-6 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold shadow-lg transition">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Ulangi Kuis
+                    </button>
+                </div>
+
+                <!-- Pembahasan Lengkap 45 Soal -->
+                <div id="quiz-review-list" class="hidden holo-card rounded-3xl p-6 md:p-8 space-y-4 max-w-4xl mx-auto">
+                    <h3 class="text-2xl font-extrabold border-b-2 border-cyan-300 pb-3">Pembahasan Jawaban 45 Soal:</h3>
+                    <div id="review-items-container" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 5: DRAG AND DROP INTERAKTIF (30 ITEM PILIHAN)
+        ================================================================== -->
+        <section id="tab-dnd" class="tab-content hidden space-y-6">
+            <div class="holo-card rounded-3xl p-6 md:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-cyan-300/50 pb-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-purple-700 dark:text-purple-300">
+                            <i class="fa-solid fa-puzzle-piece text-amber-500 mr-2"></i> Tantangan Drag & Drop (30 Kartu Konsep)
+                        </h2>
+                        <p class="text-base opacity-85 mt-1">
+                            Seret (<em>Drag</em>) kartu dari Bank Kartu ke kotak kategori yang tepat! <strong>Tips HP/Tablet:</strong> Kamu juga bisa <u>klik kartu</u> lalu <u>klik kotak tujuan</u>.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="px-4 py-2 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 font-extrabold text-lg">
+                            Total Benar: <span id="dnd-total-score" class="text-emerald-600 dark:text-emerald-300">0</span> / 30
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigasi 3 Ronde (Masing-masing 10 kartu = Total 30 Kartu) -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6 bg-sky-900/10 dark:bg-slate-800/80 p-3 rounded-2xl">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchDndRound(0)" id="dnd-round-btn-0" class="dnd-round-btn px-4 py-2 rounded-xl font-extrabold bg-purple-600 text-white shadow">
+                            Ronde 1: 4 Pilar Utama (10 Kartu)
+                        </button>
+                        <button onclick="switchDndRound(1)" id="dnd-round-btn-1" class="dnd-round-btn px-4 py-2 rounded-xl font-extrabold bg-white/80 text-slate-800 hover:bg-purple-100">
+                            Ronde 2: Struktur Data & Logika (10 Kartu)
+                        </button>
+                        <button onclick="switchDndRound(2)" id="dnd-round-btn-2" class="dnd-round-btn px-4 py-2 rounded-xl font-extrabold bg-white/80 text-slate-800 hover:bg-purple-100">
+                            Ronde 3: Flowchart & Penerapan (10 Kartu)
+                        </button>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="checkDndRound()" class="py-2 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow transition">
+                            <i class="fa-solid fa-check-circle mr-1"></i> Cek Jawaban
+                        </button>
+                        <button onclick="resetDndRound()" class="py-2 px-4 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold shadow transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Reset Ronde
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bank Kartu Sumber (Draggable Pool) -->
+                <div class="mb-6">
+                    <h3 class="font-extrabold text-lg mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-sky-500"></i> Bank Kartu Pilihan (Seret atau Klik Kartu):
+                    </h3>
+                    <div id="dnd-source-pool" ondragover="allowDrop(event)" ondrop="dropToPool(event)" onclick="handleZoneClick('pool')" class="min-h-[110px] p-4 rounded-2xl bg-sky-100/70 dark:bg-slate-800/90 border-2 border-dashed border-sky-400 flex flex-wrap gap-3">
+                        <!-- Kartu dirender dinamis JS -->
+                    </div>
+                </div>
+
+                <!-- Zona Drop Kategori -->
+                <div id="dnd-zones-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- 4 Kotak Kategori dirender dinamis JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 6: TENTANG PENGEMBANG & SEKOLAH
+        ================================================================== -->
+        <section id="tab-tentang" class="tab-content hidden space-y-6">
+            <div class="holo-card rounded-3xl p-6 md:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Kartu Profil Pengembang -->
+                    <div class="lg:col-span-5 text-center bg-gradient-to-b from-sky-500/20 to-cyan-500/10 p-6 rounded-3xl border-2 border-cyan-400">
+                        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-tr from-sky-600 via-cyan-500 to-teal-400 p-1.5 shadow-xl mb-4">
+                            <div class="w-full h-full rounded-full bg-white dark:bg-slate-900 flex items-center justify-center text-5xl text-sky-600 dark:text-cyan-400">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                        </div>
+                        <span class="px-4 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold uppercase tracking-wider">
+                            Pengembang & Guru Pengampu
+                        </span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold mt-3">Indra Nuryana, S.H</h2>
+                        <p class="text-lg font-bold text-sky-700 dark:text-cyan-300">Guru Mata Pelajaran Informatika</p>
+                        <p class="text-base font-semibold opacity-80 mt-1"><i class="fa-solid fa-school mr-1"></i> SMPS Nurul Fitri</p>
+                        <div class="mt-5 pt-4 border-t border-cyan-300/50 flex justify-center gap-3">
+                            <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-sm font-bold"><i class="fa-solid fa-laptop-code text-cyan-500 mr-1"></i> Fase D SMP</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 text-sm font-bold"><i class="fa-solid fa-book text-amber-500 mr-1"></i> Kurikulum Merdeka</span>
+                        </div>
+                    </div>
+
+                    <!-- Informasi Media Pembelajaran & Panduan Siswa -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-sky-800 dark:text-cyan-300">
+                            Tentang Media Pembelajaran Interaktif Ini
+                        </h3>
+                        <p class="text-lg leading-relaxed">
+                            Website pembelajaran ini dirancang khusus untuk membantu siswa-siswi kelas IX <strong>SMPS Nurul Fitri</strong> dalam memahami konsep <strong>Berpikir Komputasional (Computational Thinking)</strong> secara menyenangkan, visual, dan interaktif.
+                        </p>
+
+                        <div class="space-y-3">
+                            <h4 class="text-xl font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-circle-question text-amber-500"></i> Panduan Singkat Penggunaan Untuk Siswa:
+                            </h4>
+                            <ul class="space-y-2.5 text-base">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-sky-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <span>Gunakan tombol <strong>Pagi, Senja, Malam, atau Auto</strong> di bagian atas untuk memilih suasana belajar favoritmu.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-sky-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <span>Baca <strong>Tujuan Pembelajaran</strong> dan pelajari 4 bab di menu <strong>Materi Lengkap</strong> termasuk mencoba simulator gerbang logika.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-sky-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <span>Latih ketangkasan berpikirmu dengan mengelompokkan 30 kartu pada menu <strong>Drag & Drop</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-sky-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                    <span>Kerjakan <strong>45 Soal Kuis Interaktif</strong>, cetak sertifikat nilaimu, dan pelajari pembahasannya.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="relative z-10 mt-auto py-4 px-4">
+        <div class="max-w-7xl mx-auto holo-card rounded-2xl p-4 text-center text-sm md:text-base font-semibold">
+            <p>&copy; 2026 Media Pembelajaran Informatika Kelas IX (Fase D) • <strong>SMPS Nurul Fitri</strong></p>
+            <p class="text-xs md:text-sm opacity-80 mt-0.5">Dikembangkan oleh <strong>Indra Nuryana, S.H</strong> • Tema: Berpikir Komputasional</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIKA LENGKAP (NAVIGASI, TEMA LANGIT, SIMULATOR, 45 KUIS, 30 DND)
+    ====================================================================== -->
+    <script>
+        /* =========================================================================
+           1. SISTEM MODAL NOTIFIKASI RAMAH ANAK (MENGGANTIKAN ALERT BAWAAN)
+        ========================================================================= */
+        function showModal(title, message, iconClass = 'fa-circle-info') {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            document.getElementById('modal-icon').innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* =========================================================================
+           2. PENGATURAN SUASANA LANGIT DINAMIS (PAGI / SENJA / MALAM / AUTO)
+        ========================================================================= */
+        let currentSky = 'morning';
+        let autoSkyInterval = null;
+        const skyOrder = ['morning', 'sunset', 'night'];
+
+        // Membuat elemen bintang dan kunang-kunang di latar malam
+        function initStarsAndFireflies() {
+            const container = document.getElementById('sky-stars');
+            let html = '';
+            for (let i = 0; i < 32; i++) {
+                const top = Math.random() * 65;
+                const left = Math.random() * 98;
+                const size = Math.random() * 4 + 2;
+                const delay = (Math.random() * 3).toFixed(1);
+                html += `<div class="star-anim absolute rounded-full bg-white" style="top:${top}%; left:${left}%; width:${size}px; height:${size}px; animation-delay:${delay}s;"></div>`;
+            }
+            for (let j = 0; j < 10; j++) {
+                const bottom = Math.random() * 30 + 5;
+                const left = Math.random() * 95;
+                const delay = (Math.random() * 4).toFixed(1);
+                html += `<div class="firefly-anim absolute rounded-full bg-amber-300 shadow-[0_0_10px_#fde047]" style="bottom:${bottom}%; left:${left}%; width:6px; height:6px; animation-delay:${delay}s;"></div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function setSkyTheme(mode) {
+            currentSky = mode;
+            const body = document.body;
+            body.classList.remove('sky-morning', 'sky-sunset', 'sky-night');
+            body.classList.add(`sky-${mode}`);
+
+            const celestial = document.getElementById('celestial-body');
+            const clouds = document.getElementById('sky-clouds');
+            const stars = document.getElementById('sky-stars');
+
+            // Reset gaya tombol
+            ['morning', 'sunset', 'night'].forEach(m => {
+                const btn = document.getElementById(`btn-sky-${m}`);
+                btn.className = 'px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-white/75 text-slate-800 hover:bg-cyan-100';
+            });
+
+            if (mode === 'morning') {
+                document.getElementById('btn-sky-morning').className = 'px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-amber-400 text-amber-950 shadow-md scale-105';
+                celestial.innerHTML = `<div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 shadow-[0_0_40px_#fde047]"></div>`;
+                clouds.style.opacity = '1';
+                stars.style.opacity = '0';
+            } else if (mode === 'sunset') {
+                document.getElementById('btn-sky-sunset').className = 'px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-orange-500 text-white shadow-md scale-105';
+                celestial.innerHTML = `<div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-b from-amber-300 via-orange-500 to-rose-600 shadow-[0_0_45px_#fb923c] translate-y-12"></div>`;
+                clouds.style.opacity = '0.75';
+                stars.style.opacity = '0.35';
+            } else if (mode === 'night') {
+                document.getElementById('btn-sky-night').className = 'px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-indigo-600 text-white shadow-md scale-105';
+                celestial.innerHTML = `<div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-slate-100 shadow-[0_0_30px_#e0f2fe] flex items-center justify-center"><div class="w-10 h-10 rounded-full bg-slate-900/20 -translate-x-2 -translate-y-1"></div></div>`;
+                clouds.style.opacity = '0.15';
+                stars.style.opacity = '1';
+            }
+        }
+
+        function toggleAutoSky() {
+            const btn = document.getElementById('btn-sky-auto');
+            if (autoSkyInterval) {
+                clearInterval(autoSkyInterval);
+                autoSkyInterval = null;
+                btn.className = 'px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-white/75 text-slate-800';
+            } else {
+                btn.className = 'px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-cyan-500 text-white shadow-md';
+                autoSkyInterval = setInterval(() => {
+                    const nextIdx = (skyOrder.indexOf(currentSky) + 1) % skyOrder.length;
+                    setSkyTheme(skyOrder[nextIdx]);
+                }, 20000);
+            }
+        }
+
+        /* =========================================================================
+           3. NAVIGASI SINGLE PAGE APPLICATION (SPA 6 TAB & SUB-MATERI)
+        ========================================================================= */
+        function switchTab(tabName) {
+            // Sembunyikan semua section tab
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            // Tampilkan tab yang dipilih
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // Update tombol navigasi aktif
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-tab') === tabName) {
+                    btn.classList.add('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchSubMateri(babId) {
+            document.querySelectorAll('.sub-materi-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`materi-${babId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.sub-materi-btn').forEach(btn => {
+                btn.className = 'sub-materi-btn px-4 py-2.5 rounded-2xl font-bold bg-white/80 text-slate-800 hover:bg-sky-100 transition';
+            });
+            document.getElementById(`sub-btn-${babId}`).className = 'sub-materi-btn px-4 py-2.5 rounded-2xl font-bold bg-sky-600 text-white shadow transition';
+        }
+
+        /* =========================================================================
+           4. SIMULATOR GERBANG LOGIKA INTERAKTIF (BAB 3 MATERI)
+        ========================================================================= */
+        let simState = { A: true, B: false };
+
+        function toggleSimInput(inputName) {
+            simState[inputName] = !simState[inputName];
+            const btn = document.getElementById(`sim-in-${inputName.toLowerCase()}`);
+            if (simState[inputName]) {
+                btn.textContent = 'TRUE (1)';
+                btn.className = 'px-5 py-2 rounded-xl font-extrabold bg-emerald-500 text-white shadow-lg transition';
+            } else {
+                btn.textContent = 'FALSE (0)';
+                btn.className = 'px-5 py-2 rounded-xl font-extrabold bg-rose-500 text-white shadow-lg transition';
+            }
+            updateLogicSimulator();
+        }
+
+        function updateLogicSimulator() {
+            const gate = document.getElementById('sim-gate').value;
+            const rowB = document.getElementById('sim-row-b');
+            rowB.style.opacity = gate === 'NOT' ? '0.35' : '1';
+
+            let res = false;
+            if (gate === 'AND') res = simState.A && simState.B;
+            else if (gate === 'OR') res = simState.A || simState.B;
+            else if (gate === 'NOT') res = !simState.A;
+            else if (gate === 'XOR') res = simState.A !== simState.B;
+
+            const bulb = document.getElementById('sim-bulb');
+            const resText = document.getElementById('sim-result-text');
+
+            if (res) {
+                bulb.className = 'w-16 h-16 rounded-full bg-amber-400 text-amber-950 shadow-[0_0_30px_#fbbf24] flex items-center justify-center text-3xl mb-2 transition-all duration-300';
+                resText.textContent = 'TRUE (1 - Menyala!)';
+                resText.className = 'text-2xl font-extrabold text-amber-300';
+            } else {
+                bulb.className = 'w-16 h-16 rounded-full bg-slate-700 text-slate-400 flex items-center justify-center text-3xl mb-2 transition-all duration-300';
+                resText.textContent = 'FALSE (0 - Padam)';
+                resText.className = 'text-2xl font-extrabold text-rose-400';
+            }
+        }
+
+        /* =========================================================================
+           5. BANK 45 SOAL KUIS INTERAKTIF BERPIKIR KOMPUTASIONAL KELAS 9
+        ========================================================================= */
+        const quizQuestions = [
+            // --- PILAR 1: DEKOMPOSISI (Soal 1-8) ---
+            { cat: "Dekomposisi", q: "Apa yang dimaksud dengan Berpikir Komputasional (Computational Thinking)?", opts: ["Cara berpikir agar manusia menjadi seperti robot", "Metode menyelesaikan masalah secara logis, sistematis, dan efisien seperti cara kerja ilmuwan komputer", "Kemampuan menghafal semua kode bahasa pemrograman", "Cara memperbaiki perangkat keras komputer yang rusak"], ans: 1, exp: "Berpikir komputasional melatih kita memecahkan masalah secara sistematis dan efisien menggunakan konsep ilmu komputer." },
+            { cat: "Dekomposisi", q: "Proses memecah suatu masalah besar dan rumit menjadi bagian-bagian kecil agar lebih mudah diselesaikan disebut...", opts: ["Abstraksi", "Algoritma", "Dekomposisi", "Pengenalan Pola"], ans: 2, exp: "Dekomposisi (decomposition) adalah pemecahan masalah kompleks menjadi sub-masalah kecil yang lebih mudah dikelola." },
+            { cat: "Dekomposisi", q: "Saat merencanakan acara Perpisahan Kelas 9 SMPS Nurul Fitri, ketua panitia membagi tugas menjadi seksi acara, konsumsi, dekorasi, dan dokumentasi. Tindakan ini menerapkan pilar...", opts: ["Dekomposisi", "Abstraksi", "Algoritma", "Debugging"], ans: 0, exp: "Membagi proyek besar (acara sekolah) menjadi tim-tim kecil spesifik adalah contoh nyata dekomposisi." },
+            { cat: "Dekomposisi", q: "Mengapa dekomposisi sangat penting saat mengembangkan aplikasi besar seperti toko online?", opts: ["Agar aplikasi membutuhkan kuota internet lebih besar", "Karena setiap bagian kecil dapat dikerjakan dan diuji secara terpisah dengan lebih mudah", "Supaya warna aplikasi terlihat lebih cerah", "Agar komputer tidak perlu menggunakan memori RAM"], ans: 1, exp: "Memecah aplikasi menjadi modul (login, keranjang, pembayaran) memudahkan pengembangan serta pencarian kesalahan." },
+            { cat: "Dekomposisi", q: "Manakah di bawah ini yang merupakan contoh penerapan dekomposisi dalam memperbaiki sepeda yang rusak?", opts: ["Mengecat ulang seluruh badan sepeda", "Memeriksa bagian ban, rantai, rem, dan pedal satu per satu", "Membeli sepeda baru di toko", "Mengabaikan bunyi aneh pada roda"], ans: 1, exp: "Memeriksa komponen sepeda secara terpisah membantu menemukan sumber kerusakan secara cepat." },
+            { cat: "Dekomposisi", q: "Dalam membuat game petualangan, seorang siswa merancang karakter, latar tempat, sistem skor, dan efek suara secara terpisah sebelum digabungkan. Ini merupakan penerapan...", opts: ["Pengenalan Pola", "Abstraksi", "Dekomposisi", "Enkripsi"], ans: 2, exp: "Pemisahan elemen pembuatan game menjadi komponen kecil adalah dekomposisi." },
+            { cat: "Dekomposisi", q: "Ketika membersihkan rumah secara menyeluruh, ibu membagi pekerjaan menjadi menyapu lantai, mengepel, mengelap kaca, dan merapikan buku. Pilar yang digunakan adalah...", opts: ["Dekomposisi", "Algoritma", "Graf", "Logika XOR"], ans: 0, exp: "Pekerjaan besar dibreakdown menjadi daftar tugas kecil yang jelas." },
+            { cat: "Dekomposisi", q: "Jika sebuah soal matematika cerita terasa terlalu sulit dipahami sekaligus, langkah dekomposisi yang tepat adalah...", opts: ["Langsung menebak jawaban akhir", "Memisahkan informasi yang diketahui, apa yang ditanyakan, dan langkah perhitungannya", "Menghapus angka-angka yang besar", "Menggambar hiasan di buku tulis"], ans: 1, exp: "Menguraikan komponen soal cerita membantu kita menyelesaikannya tahap demi tahap." },
+
+            // --- PILAR 2: PENGENALAN POLA (Soal 9-16) ---
+            { cat: "Pengenalan Pola", q: "Kemampuan mengamati kesamaan, keteraturan, atau kecenderungan yang berulang pada sekumpulan data disebut...", opts: ["Abstraksi", "Pengenalan Pola", "Dekomposisi", "Kompilasi"], ans: 1, exp: "Pattern recognition (pengenalan pola) mencari kesamaan atau tren berulang untuk mempermudah solusi." },
+            { cat: "Pengenalan Pola", q: "Perhatikan deret angka berikut: 3, 6, 12, 24, ... Angka selanjutnya berdasarkan pola yang terbentuk adalah...", opts: ["30", "36", "48", "42"], ans: 2, exp: "Polanya adalah setiap angka dikalikan 2 dari angka sebelumnya (24 x 2 = 48)." },
+            { cat: "Pengenalan Pola", q: "Aplikasi streaming video seperti YouTube sering menampilkan rekomendasi video yang sesuai dengan tontonan kita sebelumnya. Fitur ini memanfaatkan konsep...", opts: ["Pengenalan Pola", "Dekomposisi", "Flowchart", "Struktur Tree"], ans: 0, exp: "Sistem mengenali pola kebiasaan menonton pengguna untuk memprediksi video yang disukai." },
+            { cat: "Pengenalan Pola", q: "Sebuah toko roti mencatat bahwa penjualan roti cokelat selalu meningkat drastis setiap hari Jumat dan Sabtu. Informasi ini diperoleh melalui...", opts: ["Abstraksi", "Pengenalan Pola", "Algoritma", "Struktur Graf"], ans: 1, exp: "Menemukan tren kenaikan penjualan pada hari tertentu adalah pengenalan pola data." },
+            { cat: "Pengenalan Pola", q: "Apa manfaat utama menemukan pola dalam penyelesaian masalah informatika?", opts: ["Kita dapat menggunakan kembali solusi yang sudah terbukti berhasil untuk masalah serupa", "Membuat komputer bekerja lebih lambat", "Menambah jumlah kesalahan program", "Menghilangkan semua data penting"], ans: 0, exp: "Jika dua masalah memiliki pola sama, kita bisa memakai strategi penyelesaian yang sama." },
+            { cat: "Pengenalan Pola", q: "Perhatikan urutan huruf: A, C, E, G, ... Huruf berikutnya sesuai pola adalah...", opts: ["H", "I", "J", "K"], ans: 1, exp: "Polanya melompati 1 huruf abjad (A -> [B] -> C -> [D] -> E -> [F] -> G -> [H] -> I)." },
+            { cat: "Pengenalan Pola", q: "Dokter mendiagnosis penyakit demam berdarah berdasarkan kemiripan gejala pada banyak pasien sebelumnya (demam tinggi mendadak, bintik merah, trombosit turun). Ini menerapkan...", opts: ["Pengenalan Pola", "Abstraksi", "Pseudocode", "Logika NOT"], ans: 0, exp: "Gejala yang berulang pada penyakit tertentu membentuk pola klinis." },
+            { cat: "Pengenalan Pola", q: "Sistem keamanan bank mendeteksi transaksi mencurigakan karena kartu kredit dipakai di luar negeri 5 menit setelah dipakai di Indonesia. Pendeteksian ini berbasis...", opts: ["Pengenalan Pola anomali", "Dekomposisi perangkat", "Struktur Pohon", "Simbol Terminator"], ans: 0, exp: "Sistem mengenali pola transaksi yang menyimpang dari kebiasaan normal nasabah." },
+
+            // --- PILAR 3: ABSTRAKSI (Soal 17-23) ---
+            { cat: "Abstraksi", q: "Menyaring informasi yang penting dan relevan serta mengabaikan detail rumit yang tidak diperlukan disebut...", opts: ["Algoritma", "Dekomposisi", "Abstraksi", "Iterasi"], ans: 2, exp: "Abstraksi berfokus pada inti masalah dan menyembunyikan detail yang tidak relevan." },
+            { cat: "Abstraksi", q: "Peta jalur kereta KRL Commuter Line hanya menampilkan garis warna jalur dan nama stasiun tanpa menggambar gedung atau sungai di sekitarnya. Hal ini merupakan contoh...", opts: ["Abstraksi", "Pengenalan Pola", "Dekomposisi", "Perulangan"], ans: 0, exp: "Penumpang hanya butuh urutan stasiun dan jalur transit, sehingga detail geografis lain diabaikan." },
+            { cat: "Abstraksi", q: "Saat membuat program pendataan nilai rapor siswa, data manakah yang TIDAK relevan dan sebaiknya diabaikan (diabstraksikan)?", opts: ["Nama lengkap siswa", "Nomor Induk Siswa Nasional (NISN)", "Warna sepatu yang dipakai siswa saat ujian", "Nilai akhir mata pelajaran Informatika"], ans: 2, exp: "Warna sepatu tidak memengaruhi perhitungan nilai rapor sehingga harus diabaikan." },
+            { cat: "Abstraksi", q: "Ketika kamu mengendarai sepeda motor, kamu cukup menggunakan tuas gas, rem, dan setang tanpa perlu memikirkan proses pembakaran bensin di dalam mesin. Ini adalah bentuk...", opts: ["Abstraksi", "Pengenalan Pola", "Graf Berarah", "Debugging"], ans: 0, exp: "Antarmuka kendaraan menyembunyikan kerumitan mekanis mesin agar mudah digunakan." },
+            { cat: "Abstraksi", q: "Ikon 'Tempat Sampah' (Recycle Bin) pada layar komputer sebenarnya mewakili alamat memori penyimpanan file yang dihapus. Penggunaan ikon sederhana ini adalah penerapan...", opts: ["Abstraksi", "Algoritma", "Dekomposisi", "Struktur Data"], ans: 0, exp: "Ikon visual mempermudah pengguna memahami fungsi tanpa harus melihat kode sistem file." },
+            { cat: "Abstraksi", q: "Dalam soal cerita: 'Budi memakai baju merah pergi ke warung membawa uang Rp20.000 untuk membeli 3 buku seharga Rp4.500 per buku. Berapa kembalian Budi?' Informasi yang harus diabaikan (abstraksi) adalah...", opts: ["Uang Rp20.000", "Jumlah 3 buku", "Harga Rp4.500 per buku", "Budi memakai baju merah"], ans: 3, exp: "Warna baju Budi tidak berpengaruh pada perhitungan matematika uang kembalian." },
+            { cat: "Abstraksi", q: "Ringkasan buku (sinopsis) di sampul belakang novel dibuat dengan mengambil garis besar cerita saja. Ini merupakan contoh...", opts: ["Abstraksi", "Pengenalan Pola", "Pseudocode", "Logika AND"], ans: 0, exp: "Sinopsis menyaring inti cerita agar pembaca cepat menangkap gambaran umum buku." },
+
+            // --- PILAR 4 & ALGORITMA / FLOWCHART / PSEUDOCODE (Soal 24-33) ---
+            { cat: "Algoritma", q: "Urutan langkah-langkah logis yang sistematis dan jelas untuk menyelesaikan suatu masalah disebut...", opts: ["Abstraksi", "Algoritma", "Hardware", "Jaringan"], ans: 1, exp: "Algoritma adalah rangkaian instruksi terurut dari awal hingga akhir untuk mencapai solusi." },
+            { cat: "Algoritma", q: "Manakah syarat mutlak sebuah algoritma yang baik?", opts: ["Langkahnya boleh acak dan membingungkan", "Memiliki titik awal dan titik akhir yang pasti serta tidak bermakna ganda (ambigu)", "Harus selalu ditulis dalam bahasa Inggris", "Tidak pernah berhenti berjalan"], ans: 1, exp: "Algoritma harus definit (jelas/tidak ambigu) dan terbatas (memiliki akhir)." },
+            { cat: "Algoritma", q: "Simbol berbentuk belah ketupat (diamond) dalam flowchart berfungsi untuk...", opts: ["Memulai dan mengakhiri program", "Melakukan proses perhitungan matematika", "Pengambilan keputusan / percabangan kondisi (Ya/Tidak)", "Menampilkan tulisan ke layar"], ans: 2, exp: "Decision (belah ketupat) mengecek kondisi logika yang menghasilkan cabang Ya atau Tidak." },
+            { cat: "Algoritma", q: "Simbol flowchart yang digunakan untuk menandai 'Mulai' (Start) dan 'Selesai' (End) berbentuk...", opts: ["Persegi panjang", "Jajar genjang", "Oval / Kapsul (Terminator)", "Lingkaran kecil"], ans: 2, exp: "Terminator berbentuk oval selalu berada di awal dan akhir diagram alir." },
+            { cat: "Algoritma", q: "Penulisan langkah-langkah algoritma menggunakan bahasa manusia yang menyerupai kode pemrograman tetapi tidak terikat aturan bahasa tertentu disebut...", opts: ["Flowchart", "Pseudocode", "Spreadsheet", "Database"], ans: 1, exp: "Pseudocode (kode semu) memudahkan programmer merancang logika sebelum menulis kode asli." },
+            { cat: "Algoritma", q: "Dalam algoritma terdapat struktur 'Perulangan' (Looping). Contoh aktivitas sehari-hari yang menerapkan perulangan adalah...", opts: ["Memilih jalan ke kiri atau ke kanan", "Mengaduk teh manis berputar-putar sampai gulanya larut", "Menyalakan sakelar lampu", "Menutup pintu kamar"], ans: 1, exp: "Mengaduk berulang kali hingga kondisi terpenuhi (gula larut) adalah konsep loop (while/until)." },
+            { cat: "Algoritma", q: "Perhatikan pseudocode: A = 10; B = 5; A = A + B; B = A - B. Berapakah nilai akhir variabel B?", opts: ["5", "10", "15", "0"], ans: 1, exp: "A menjadi 10 + 5 = 15. Kemudian B menjadi 15 - 5 = 10." },
+            { cat: "Algoritma", q: "Simbol jajar genjang pada flowchart digunakan untuk mewakili kegiatan...", opts: ["Input dan Output data", "Percabangan logika", "Konektor antar halaman", "Proses aritmatika"], ans: 0, exp: "Jajar genjang melambangkan masukan (input) maupun keluaran (output)." },
+            { cat: "Algoritma", q: "Jika algoritma pembuatan kopi instan memiliki langkah 'Tuang air panas' sebelum 'Masukkan bubuk kopi ke gelas', maka algoritma tersebut mengalami kesalahan pada aspek...", opts: ["Urutan logis (sekuensial)", "Warna tulisan", "Ukuran gelas", "Kecepatan internet"], ans: 0, exp: "Urutan langkah (sequence) sangat menentukan hasil akhir suatu algoritma." },
+            { cat: "Algoritma", q: "Struktur algoritma di mana sebuah perintah hanya dijalankan apabila memenuhi syarat tertentu (misalnya: JIKA hujan MAKA bawa payung) disebut...", opts: ["Runtunan (Sequence)", "Percabangan (Selection/Conditional)", "Perulangan (Looping)", "Deklarasi"], ans: 1, exp: "Percabangan (IF-THEN-ELSE) memilih aksi berdasarkan terpenuhi atau tidaknya suatu kondisi." },
+
+            // --- STRUKTUR DATA: TREE & GRAPH (Soal 34-40) ---
+            { cat: "Struktur Data", q: "Struktur data non-linear yang menggambarkan hubungan hierarkis (bertingkat) dari atas ke bawah seperti silsilah keluarga disebut...", opts: ["Array", "Pohon (Tree)", "Antrean (Queue)", "Tumpukan (Stack)"], ans: 1, exp: "Tree memodelkan data bertingkat mulai dari akar (root) hingga daun (leaf)." },
+            { cat: "Struktur Data", q: "Pada struktur data Tree (Pohon), simpul paling puncak yang menjadi awal dari seluruh cabang disebut...", opts: ["Leaf (Daun)", "Branch (Ranting)", "Root (Akar)", "Vertex"], ans: 2, exp: "Root adalah node tertinggi pada hierarki pohon dan tidak memiliki parent." },
+            { cat: "Struktur Data", q: "Susunan folder dan subfolder di dalam komputer (misalnya C: -> Dokumen -> Sekolah -> Tugas.docx) menerapkan struktur data...", opts: ["Tree (Pohon)", "Graph Siklik", "Stack", "Tabel"], ans: 0, exp: "Sistem direktori file komputer disusun secara hierarkis berbentuk pohon." },
+            { cat: "Struktur Data", q: "Struktur data yang terdiri dari kumpulan titik (Vertex) yang dihubungkan oleh garis (Edge) untuk memodelkan jaringan rute perjalanan adalah...", opts: ["Graf (Graph)", "Tree", "Variabel", "Konstanta"], ans: 0, exp: "Graph merepresentasikan hubungan jaringan bebas antar objek seperti peta jalan." },
+            { cat: "Struktur Data", q: "Apa perbedaan utama antara struktur data Tree dan Graph?", opts: ["Tree boleh membentuk lingkaran tertutup, sedangkan Graph tidak", "Tree bersifat hierarkis tanpa siklus tertutup, sedangkan Graph bebas membentuk jaringan dan siklus", "Tree hanya berisi angka, Graph hanya berisi huruf", "Tidak ada perbedaan sama sekali"], ans: 1, exp: "Tree adalah bentuk khusus dari graph yang tidak memiliki siklus (acyclic) dan memiliki hierarki jelas." },
+            { cat: "Struktur Data", q: "Dalam aplikasi peta navigasi digital (Google Maps), persimpangan jalan direpresentasikan sebagai titik (Vertex), sedangkan ruas jalan direpresentasikan sebagai...", opts: ["Root", "Edge (Sisi)", "Leaf", "Pseudocode"], ans: 1, exp: "Ruas jalan yang menghubungkan dua titik lokasi adalah Edge (sisi) yang memiliki bobot jarak/waktu." },
+            { cat: "Struktur Data", q: "Jaringan pertemanan di media sosial di mana siswa A berteman dengan B, B berteman dengan C, dan C berteman dengan A paling tepat dimodelkan dengan...", opts: ["Graph (Graf)", "Tree (Pohon)", "Sequence", "Tumpukan"], ans: 0, exp: "Hubungan pertemanan saling terhubung membentuk jaringan graf." },
+
+            // --- EKSPRESI & OPERASI LOGIKA BOOLEAN (Soal 41-45) ---
+            { cat: "Logika Boolean", q: "Dalam logika komputer (Boolean), hanya terdapat dua nilai kebenaran yaitu...", opts: ["Plus dan Minus", "True (Benar) dan False (Salah)", "Besar dan Kecil", "Cepat dan Lambat"], ans: 1, exp: "Aljabar Boolean hanya mengenal dua status logika: TRUE (1) dan FALSE (0)." },
+            { cat: "Logika Boolean", q: "Syarat mengikuti lomba cerdas cermat: 'Siswa kelas 9 DAN memiliki nilai rata-rata di atas 85'. Rina adalah siswa kelas 9 dengan nilai rata-rata 80. Apakah Rina memenuhi syarat?", opts: ["Ya (True), karena Rina kelas 9", "Tidak (False), karena operator DAN (AND) mewajibkan kedua syarat terpenuhi", "Ya (True), karena nilainya mendekati 85", "Tidak bisa ditentukan"], ans: 1, exp: "Operator AND bernilai TRUE hanya jika kedua kondisi bernilai TRUE (True AND False = False)." },
+            { cat: "Logika Boolean", q: "Jika pernyataan P bernilai TRUE dan pernyataan Q bernilai FALSE, maka hasil dari operasi logika (P OR Q) adalah...", opts: ["TRUE", "FALSE", "NULL", "ERROR"], ans: 0, exp: "Operator OR (ATAU) bernilai TRUE apabila minimal salah satu pernyataannya bernilai TRUE." },
+            { cat: "Logika Boolean", q: "Operator logika yang berfungsi membalikkan nilai kebenaran (jika input TRUE menjadi FALSE, dan sebaliknya) adalah...", opts: ["AND", "OR", "NOT", "XOR"], ans: 2, exp: "NOT (ingkaran/negasi) membalikkan nilai logika masukan." },
+            { cat: "Logika Boolean", q: "Hasil dari ekspresi logika: NOT (FALSE AND TRUE) adalah...", opts: ["FALSE", "TRUE", "0", "Tidak ada jawaban"], ans: 1, exp: "Di dalam kurung: FALSE AND TRUE = FALSE. Kemudian dinegasikan: NOT (FALSE) = TRUE." }
+        ];
+
+        let quizState = {
+            name: '',
+            className: '',
+            currentIdx: 0,
+            userAnswers: new Array(45).fill(null),
+            timerSeconds: 0,
+            timerInterval: null
+        };
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value;
+
+            if (!nameInput) {
+                showModal('Nama Belum Diisi', 'Silakan masukkan nama lengkapmu terlebih dahulu agar tercatat di Sertifikat Hasil Belajar ya!', 'fa-user-pen');
+                return;
+            }
+
+            quizState.name = nameInput;
+            quizState.className = classInput;
+            quizState.currentIdx = 0;
+            quizState.userAnswers = new Array(45).fill(null);
+            quizState.timerSeconds = 0;
+
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+
+            // Jalankan timer
+            clearInterval(quizState.timerInterval);
+            quizState.timerInterval = setInterval(() => {
+                quizState.timerSeconds++;
+                const mins = String(Math.floor(quizState.timerSeconds / 60)).padStart(2, '0');
+                const secs = String(quizState.timerSeconds % 60).padStart(2, '0');
+                document.getElementById('quiz-timer').textContent = `${mins}:${secs}`;
+            }, 1000);
+
+            renderQuestion();
+            renderNumberGrid();
+        }
+
+        function renderQuestion() {
+            const idx = quizState.currentIdx;
+            const item = quizQuestions[idx];
+
+            document.getElementById('q-current-num').textContent = idx + 1;
+            document.getElementById('q-category-badge').textContent = `Materi: ${item.cat}`;
+            document.getElementById('q-question-text').textContent = `${idx + 1}. ${item.q}`;
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('q-options-container');
+            container.innerHTML = '';
+
+            item.opts.forEach((optText, optIdx) => {
+                const isSelected = quizState.userAnswers[idx] === optIdx;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-2xl border-2 font-bold text-lg flex items-center gap-4 transition ${
+                    isSelected
+                        ? 'bg-sky-600 text-white border-sky-300 shadow-lg scale-[1.01]'
+                        : 'bg-white/85 dark:bg-slate-800/85 hover:bg-sky-50 dark:hover:bg-slate-700 border-cyan-300/70'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold shrink-0 ${
+                        isSelected ? 'bg-white text-sky-700' : 'bg-sky-100 text-sky-800'
+                    }">${letters[optIdx]}</span>
+                    <span>${optText}</span>
+                `;
+                btn.onclick = () => selectAnswer(optIdx);
+                container.appendChild(btn);
+            });
+
+            // Atur status tombol prev/next
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            document.getElementById('btn-next-q').disabled = idx === quizQuestions.length - 1;
+
+            // Update jumlah terjawab
+            const answeredCount = quizState.userAnswers.filter(a => a !== null).length;
+            document.getElementById('q-answered-count').textContent = answeredCount;
+        }
+
+        function selectAnswer(optIdx) {
+            quizState.userAnswers[quizState.currentIdx] = optIdx;
+            renderQuestion();
+            renderNumberGrid();
+        }
+
+        function prevQuestion() {
+            if (quizState.currentIdx > 0) {
+                quizState.currentIdx--;
+                renderQuestion();
+                renderNumberGrid();
+            }
+        }
+
+        function nextQuestion() {
+            if (quizState.currentIdx < quizQuestions.length - 1) {
+                quizState.currentIdx++;
+                renderQuestion();
+                renderNumberGrid();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            quizState.currentIdx = idx;
+            renderQuestion();
+            renderNumberGrid();
+        }
+
+        function renderNumberGrid() {
+            const grid = document.getElementById('q-number-grid');
+            grid.innerHTML = '';
+            quizQuestions.forEach((_, idx) => {
+                const isCurrent = idx === quizState.currentIdx;
+                const isAnswered = quizState.userAnswers[idx] !== null;
+
+                let btnClass = 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300';
+                if (isCurrent) {
+                    btnClass = 'bg-sky-600 text-white font-extrabold ring-2 ring-cyan-300';
+                } else if (isAnswered) {
+                    btnClass = 'bg-emerald-500 text-white font-bold';
+                }
+
+                const btn = document.createElement('button');
+                btn.className = `py-2 rounded-xl text-sm transition ${btnClass}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        function finishQuizConfirm() {
+            const unanswered = quizState.userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                // Izinkan selesai langsung tetapi beri info jika ada yang kosong
+                finishQuiz();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(quizState.timerInterval);
+
+            let correctCount = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (quizState.userAnswers[idx] === q.ans) {
+                    correctCount++;
+                }
+            });
+
+            const score = Math.round((correctCount / quizQuestions.length) * 100);
+            let grade = 'Perlu Bimbingan';
+            let feedback = 'Jangan menyerah! Pelajari kembali materi 4 pilar dan struktur data, lalu coba lagi ya!';
+
+            if (score >= 90) {
+                grade = 'Istimewa (A)';
+                feedback = 'Luar biasa! Kamu menguasai konsep Berpikir Komputasional dengan sangat matang!';
+            } else if (score >= 75) {
+                grade = 'Sangat Baik (B)';
+                feedback = 'Hebat! Kamu sudah melampaui KKM Informatika Kelas 9. Pertahankan prestasimu!';
+            } else if (score >= 60) {
+                grade = 'Cukup Baik (C)';
+                feedback = 'Bagus! Tinggal sedikit lagi untuk mencapai nilai sempurna. Yuk cek pembahasan soalnya!';
+            }
+
+            document.getElementById('res-student-name').textContent = quizState.name;
+            document.getElementById('res-student-class').textContent = `Kelas ${quizState.className}`;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-correct').textContent = `${correctCount} / 45`;
+            document.getElementById('res-grade').textContent = grade;
+            document.getElementById('res-feedback').textContent = `"${feedback}"`;
+
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            renderReviewList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleReviewAnswers() {
+            const rev = document.getElementById('quiz-review-list');
+            rev.classList.toggle('hidden');
+        }
+
+        function renderReviewList() {
+            const container = document.getElementById('review-items-container');
+            const letters = ['A', 'B', 'C', 'D'];
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                const userAns = quizState.userAnswers[idx];
+                const isCorrect = userAns === q.ans;
+                const userText = userAns !== null ? `${letters[userAns]}. ${q.opts[userAns]}` : 'Tidak dijawab';
+                const correctText = `${letters[q.ans]}. ${q.opts[q.ans]}`;
+
+                const div = document.createElement('div');
+                div.className = `p-4 rounded-2xl border-2 ${isCorrect ? 'bg-emerald-500/10 border-emerald-400' : 'bg-rose-500/10 border-rose-400'}`;
+                div.innerHTML = `
+                    <p class="font-bold text-base mb-1">${idx + 1}. ${q.q}</p>
+                    <p class="text-sm font-semibold ${isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+                        Jawabanmu: ${userText} ${isCorrect ? '<i class="fa-solid fa-check ml-1"></i>' : '<i class="fa-solid fa-xmark ml-1"></i>'}
+                    </p>
+                    ${!isCorrect ? `<p class="text-sm font-bold text-emerald-700 dark:text-emerald-300">Kunci Jawaban: ${correctText}</p>` : ''}
+                    <p class="text-sm mt-1.5 opacity-90 bg-white/60 dark:bg-slate-800/70 p-2 rounded-xl"><strong>Pembahasan:</strong> ${q.exp}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-review-list').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+        }
+
+        /* =========================================================================
+           6. GAME DRAG AND DROP INTERAKTIF (30 ITEM DALAM 3 RONDE)
+        ========================================================================= */
+        const dndRoundsData = [
+            // RONDE 1: 4 Pilar Berpikir Komputasional (10 Kartu)
+            {
+                zones: [
+                    { id: 'dekomposisi', title: 'Dekomposisi', color: 'rose', icon: 'fa-sitemap' },
+                    { id: 'pola', title: 'Pengenalan Pola', color: 'amber', icon: 'fa-shapes' },
+                    { id: 'abstraksi', title: 'Abstraksi', color: 'emerald', icon: 'fa-filter' },
+                    { id: 'algoritma', title: 'Algoritma', color: 'sky', icon: 'fa-shoe-prints' }
+                ],
+                items: [
+                    { id: 'r1_1', text: 'Memecah pembuatan aplikasi menjadi modul login, peta, & pembayaran', cat: 'dekomposisi' },
+                    { id: 'r1_2', text: 'Membagi panitia Pentas Seni sekolah menjadi beberapa seksi kerja', cat: 'dekomposisi' },
+                    { id: 'r1_3', text: 'Menguraikan kerusakan sepeda dengan mengecek ban, rem, lalu rantai', cat: 'dekomposisi' },
+                    { id: 'r1_4', text: 'Menemukan tren bahwa jalan depan sekolah macet setiap Senin pagi', cat: 'pola' },
+                    { id: 'r1_5', text: 'Melanjutkan deret bilangan kelipatan 2, 4, 8, 16, 32', cat: 'pola' },
+                    { id: 'r1_6', text: 'Rekomendasi produk serupa di toko online berdasarkan riwayat belanja', cat: 'pola' },
+                    { id: 'r1_7', text: 'Peta jalur KRL hanya menampilkan nama stasiun tanpa gambar gedung', cat: 'abstraksi' },
+                    { id: 'r1_8', text: 'Mengabaikan warna baju tokoh dalam soal cerita matematika', cat: 'abstraksi' },
+                    { id: 'r1_9', text: 'Urutan langkah memasak nasi goreng dari awal sampai siap saji', cat: 'algoritma' },
+                    { id: 'r1_10', text: 'Instruksi bertahap mesin ATM saat melakukan tarik tunai', cat: 'algoritma' }
+                ]
+            },
+            // RONDE 2: Struktur Data (Tree & Graph) & Logika Boolean (10 Kartu)
+            {
+                zones: [
+                    { id: 'tree', title: 'Struktur Tree (Pohon)', color: 'emerald', icon: 'fa-tree' },
+                    { id: 'graph', title: 'Struktur Graph (Graf)', color: 'sky', icon: 'fa-diagram-project' },
+                    { id: 'logic_true', title: 'Hasil Logika TRUE (1)', color: 'amber', icon: 'fa-circle-check' },
+                    { id: 'logic_false', title: 'Hasil Logika FALSE (0)', color: 'rose', icon: 'fa-circle-xmark' }
+                ],
+                items: [
+                    { id: 'r2_1', text: 'Susunan folder & subfolder di Drive komputer (C: -> Dokumen)', cat: 'tree' },
+                    { id: 'r2_2', text: 'Bagan silsilah keturunan keluarga dari kakek hingga cucu', cat: 'tree' },
+                    { id: 'r2_3', text: 'Struktur hierarki kepengurusan OSIS SMPS Nurul Fitri', cat: 'tree' },
+                    { id: 'r2_4', text: 'Peta jaringan rute jalan antar kota di Google Maps', cat: 'graph' },
+                    { id: 'r2_5', text: 'Jaringan pertemanan saling terhubung di media sosial', cat: 'graph' },
+                    { id: 'r2_6', text: 'Rute jalur lintasan kereta api antar stasiun kota', cat: 'graph' },
+                    { id: 'r2_7', text: 'Ekspresi: TRUE OR FALSE', cat: 'logic_true' },
+                    { id: 'r2_8', text: 'Ekspresi: NOT (FALSE)', cat: 'logic_true' },
+                    { id: 'r2_9', text: 'Ekspresi: TRUE AND FALSE', cat: 'logic_false' },
+                    { id: 'r2_10', text: 'Ekspresi: TRUE XOR TRUE', cat: 'logic_false' }
+                ]
+            },
+            // RONDE 3: Simbol Flowchart & Konsep Dasar (10 Kartu)
+            {
+                zones: [
+                    { id: 'terminator', title: 'Terminator (Oval)', color: 'emerald', icon: 'fa-circle' },
+                    { id: 'io', title: 'Input/Output (Jajar Genjang)', color: 'sky', icon: 'fa-right-to-bracket' },
+                    { id: 'proses', title: 'Proses (Persegi Panjang)', color: 'indigo', icon: 'fa-gear' },
+                    { id: 'decision', title: 'Decision (Belah Ketupat)', color: 'amber', icon: 'fa-code-branch' }
+                ],
+                items: [
+                    { id: 'r3_1', text: 'Menandai titik MULAI (Start) pada diagram alir', cat: 'terminator' },
+                    { id: 'r3_2', text: 'Menandai titik SELESAI (End) berakhirnya program', cat: 'terminator' },
+                    { id: 'r3_3', text: 'Perintah BACA(nilai_ujian) dari keyboard pengguna', cat: 'io' },
+                    { id: 'r3_4', text: 'Perintah TAMPILKAN("Selamat Kamu Lulus") ke layar', cat: 'io' },
+                    { id: 'r3_5', text: 'Perintah INPUT(panjang, lebar) bangun persegi', cat: 'io' },
+                    { id: 'r3_6', text: 'Menghitung rumus Luas = Panjang x Lebar', cat: 'proses' },
+                    { id: 'r3_7', text: 'Menjumlahkan total harga belanjaan di kasir', cat: 'proses' },
+                    { id: 'r3_8', text: 'Mengubah suhu Celcius menjadi Fahrenheit', cat: 'proses' },
+                    { id: 'r3_9', text: 'Pengecekan syarat: Apakah Nilai >= 75? (Ya / Tidak)', cat: 'decision' },
+                    { id: 'r3_10', text: 'Pengecekan kondisi: Apakah PIN ATM benar? (Ya / Tidak)', cat: 'decision' }
+                ]
+            }
+        ];
+
+        let currentDndRound = 0;
+        // Menyimpan penempatan setiap kartu: { itemId: zoneId | 'pool' }
+        let dndPlacements = {};
+        let dndValidationStatus = {}; // { itemId: true | false }
+        let selectedTouchCardId = null;
+
+        function initDndData() {
+            dndRoundsData.forEach(round => {
+                round.items.forEach(item => {
+                    dndPlacements[item.id] = 'pool';
+                });
+            });
+            renderDndRound();
+        }
+
+        function switchDndRound(roundIdx) {
+            currentDndRound = roundIdx;
+            selectedTouchCardId = null;
+            document.querySelectorAll('.dnd-round-btn').forEach((btn, idx) => {
+                btn.className = idx === roundIdx
+                    ? 'dnd-round-btn px-4 py-2 rounded-xl font-extrabold bg-purple-600 text-white shadow'
+                    : 'dnd-round-btn px-4 py-2 rounded-xl font-extrabold bg-white/80 text-slate-800 hover:bg-purple-100';
+            });
+            renderDndRound();
+        }
+
+        function renderDndRound() {
+            const roundData = dndRoundsData[currentDndRound];
+            const pool = document.getElementById('dnd-source-pool');
+            const zonesContainer = document.getElementById('dnd-zones-container');
+
+            pool.innerHTML = '';
+            zonesContainer.innerHTML = '';
+
+            // Render Zona Kategori
+            roundData.zones.forEach(zone => {
+                const zoneEl = document.createElement('div');
+                zoneEl.className = `drop-zone p-4 rounded-2xl bg-white/85 dark:bg-slate-800/85 border-2 border-${zone.color}-400 flex flex-col gap-2.5`;
+                zoneEl.setAttribute('ondragover', 'allowDrop(event)');
+                zoneEl.setAttribute('ondragleave', 'leaveDrop(event)');
+                zoneEl.setAttribute('ondrop', `dropToZone(event, '${zone.id}')`);
+                zoneEl.onclick = () => handleZoneClick(zone.id);
+
+                zoneEl.innerHTML = `
+                    <div class="font-extrabold text-base text-${zone.color}-700 dark:text-${zone.color}-300 border-b border-${zone.color}-200 pb-2 flex items-center gap-2">
+                        <i class="fa-solid ${zone.icon}"></i>
+                        <span>${zone.title}</span>
+                    </div>
+                    <div id="zone-items-${zone.id}" class="flex-grow space-y-2"></div>
+                `;
+                zonesContainer.appendChild(zoneEl);
+            });
+
+            // Render Kartu ke Pool atau ke Zona masing-masing
+            roundData.items.forEach(item => {
+                const targetZoneId = dndPlacements[item.id];
+                const card = createDraggableCard(item);
+
+                if (targetZoneId === 'pool') {
+                    pool.appendChild(card);
+                } else {
+                    const targetEl = document.getElementById(`zone-items-${targetZoneId}`);
+                    if (targetEl) targetEl.appendChild(card);
+                }
+            });
+        }
+
+        function createDraggableCard(item) {
+            const card = document.createElement('div');
+            card.id = `card-${item.id}`;
+            card.draggable = true;
+
+            let statusStyle = 'bg-white dark:bg-slate-700 border-cyan-400 text-slate-800 dark:text-white';
+            let statusIcon = '<i class="fa-solid fa-grip-vertical text-cyan-500 mr-1.5"></i>';
+
+            if (dndValidationStatus[item.id] === true) {
+                statusStyle = 'bg-emerald-100 dark:bg-emerald-900/70 border-emerald-500 text-emerald-950 dark:text-emerald-100';
+                statusIcon = '<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>';
+            } else if (dndValidationStatus[item.id] === false) {
+                statusStyle = 'bg-rose-100 dark:bg-rose-900/70 border-rose-500 text-rose-950 dark:text-rose-100';
+                statusIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i>';
+            }
+
+            if (selectedTouchCardId === item.id) {
+                statusStyle += ' selected-touch';
+            }
+
+            card.className = `drag-item p-3 rounded-xl border-2 shadow-sm text-sm md:text-base font-bold ${statusStyle}`;
+            card.innerHTML = `${statusIcon}${item.text}`;
+
+            card.ondragstart = (e) => {
+                e.dataTransfer.setData('text/plain', item.id);
+            };
+
+            // Dukungan klik/sentuh untuk perangkat mobile/tablet
+            card.onclick = (e) => {
+                e.stopPropagation();
+                selectedTouchCardId = (selectedTouchCardId === item.id) ? null : item.id;
+                renderDndRound();
+            };
+
+            return card;
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+            if (e.currentTarget.classList.contains('drop-zone')) {
+                e.currentTarget.classList.add('drag-over');
+            }
+        }
+
+        function leaveDrop(e) {
+            if (e.currentTarget.classList.contains('drop-zone')) {
+                e.currentTarget.classList.remove('drag-over');
+            }
+        }
+
+        function dropToZone(e, zoneId) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            const itemId = e.dataTransfer.getData('text/plain');
+            if (itemId) {
+                dndPlacements[itemId] = zoneId;
+                delete dndValidationStatus[itemId];
+                renderDndRound();
+            }
+        }
+
+        function dropToPool(e) {
+            e.preventDefault();
+            const itemId = e.dataTransfer.getData('text/plain');
+            if (itemId) {
+                dndPlacements[itemId] = 'pool';
+                delete dndValidationStatus[itemId];
+                renderDndRound();
+            }
+        }
+
+        function handleZoneClick(zoneId) {
+            if (selectedTouchCardId) {
+                dndPlacements[selectedTouchCardId] = zoneId;
+                delete dndValidationStatus[selectedTouchCardId];
+                selectedTouchCardId = null;
+                renderDndRound();
+            }
+        }
+
+        function checkDndRound() {
+            const roundData = dndRoundsData[currentDndRound];
+            let roundCorrect = 0;
+
+            roundData.items.forEach(item => {
+                const placedZone = dndPlacements[item.id];
+                if (placedZone === item.cat) {
+                    dndValidationStatus[item.id] = true;
+                    roundCorrect++;
+                } else if (placedZone !== 'pool') {
+                    dndValidationStatus[item.id] = false;
+                }
+            });
+
+            // Hitung total skor keseluruhan dari 30 kartu
+            let totalCorrectAll = 0;
+            dndRoundsData.forEach(r => {
+                r.items.forEach(it => {
+                    if (dndPlacements[it.id] === it.cat) {
+                        totalCorrectAll++;
+                    }
+                });
+            });
+            document.getElementById('dnd-total-score').textContent = totalCorrectAll;
+
+            renderDndRound();
+            showModal(
+                `Hasil Ronde ${currentDndRound + 1}`,
+                `Kamu berhasil menempatkan ${roundCorrect} dari 10 kartu dengan tepat pada ronde ini! Total skor keseluruhanmu saat ini: ${totalCorrectAll} / 30 kartu.`,
+                roundCorrect === 10 ? 'fa-star' : 'fa-puzzle-piece'
+            );
+        }
+
+        function resetDndRound() {
+            const roundData = dndRoundsData[currentDndRound];
+            roundData.items.forEach(item => {
+                dndPlacements[item.id] = 'pool';
+                delete dndValidationStatus[item.id];
+            });
+            selectedTouchCardId = null;
+            renderDndRound();
+        }
+
+        /* =========================================================================
+           7. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+        ========================================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            initStarsAndFireflies();
+            setSkyTheme('morning');
+            initDndData();
+        });
+    </script>
+</body>
+</html>
